@@ -37,18 +37,18 @@ export default function FaqPage() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <div className="bg-[#E0F5EA]">
-      <section className="border-b border-[#D1FAE5] bg-gradient-to-br from-[#022C22] via-[#064E3B] to-[#047857] py-14 sm:py-20">
+    <div className="bg-sanway-pearl">
+      <section className="border-b border-sanway-border bg-gradient-to-br from-sanway-deep via-sanway-dark to-sanway-emerald py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <RevealUp>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#FDBA74]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-sanway-tangerine-soft">
+              <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
               Help Center & Support
             </span>
-            <h1 className="mt-3 font-display text-4xl font-semibold text-[#ECFDF5] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-3 font-display text-4xl font-semibold text-sanway-pearl sm:text-5xl lg:text-6xl">
               Frequently Asked Questions
             </h1>
-            <p className="mt-3 text-sm text-[#A7F3D0] sm:text-base">
+            <p className="mt-3 text-sm text-sanway-pearl sm:text-base">
               Answers regarding SANWAY appliances, OEM manufacturing, ordering, and compliance.
             </p>
           </RevealUp>
@@ -64,18 +64,18 @@ export default function FaqPage() {
                 <div
                   className={`overflow-hidden rounded-2xl border bg-white transition-all ${
                     isOpen
-                      ? "border-[#047857] shadow-sm"
-                      : "border-[#D1FAE5] hover:border-[#F97316]/60"
+                      ? "border-sanway-emerald shadow-sm"
+                      : "border-sanway-border hover:border-sanway-tangerine/60"
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-sans text-base font-semibold text-[#064E3B] hover:bg-[#F2FBF7]/60 cursor-pointer"
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-sans text-base font-semibold text-sanway-dark hover:bg-sanway-pearl/60 cursor-pointer"
                   >
                     <span>{item.q}</span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#F97316] transition-transform duration-300 ${
+                      className={`h-5 w-5 shrink-0 text-sanway-tangerine transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -89,7 +89,7 @@ export default function FaqPage() {
                         transition={{ duration: 0.25 }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-[#F2FBF7] bg-[#F2FBF7]/40 px-6 py-5 text-sm leading-relaxed text-[#5B6B64]">
+                        <div className="border-t border-sanway-pearl bg-sanway-pearl/40 px-6 py-5 text-sm leading-relaxed text-sanway-muted">
                           {item.a}
                         </div>
                       </motion.div>
@@ -101,26 +101,26 @@ export default function FaqPage() {
           })}
         </StaggerContainer>
 
-        <RevealUp className="mt-12 rounded-3xl border border-[#D1FAE5] bg-[#F2FBF7] p-8 text-center shadow-2xs">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF7ED] text-[#F97316] border border-[#FED7AA] shadow-2xs">
+        <RevealUp className="mt-12 rounded-3xl border border-sanway-border bg-sanway-pearl p-8 text-center shadow-2xs">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-sanway-tangerine-soft text-sanway-tangerine border border-sanway-tangerine-border shadow-2xs">
             <HelpCircle className="h-6 w-6" />
           </div>
-          <p className="mt-4 font-display text-2xl font-semibold text-[#064E3B]">
+          <p className="mt-4 font-display text-2xl font-semibold text-sanway-dark">
             Still have questions about a model or OEM build?
           </p>
-          <p className="mt-1.5 text-xs text-[#5B6B64]">
+          <p className="mt-1.5 text-xs text-sanway-muted">
             Our engineering and customer support representatives are available Monday to Saturday.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/contact"
-              className="rounded-xl bg-[#047857] px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#064E3B]"
+              className="rounded-xl bg-sanway-emerald px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-sanway-dark"
             >
               Contact Support
             </Link>
             <Link
               href="/distributor-enquiry"
-              className="rounded-xl bg-[#F97316] px-6 py-3 text-sm font-bold text-white shadow-xs hover:bg-[#EA580C]"
+              className="rounded-xl bg-sanway-tangerine px-6 py-3 text-sm font-bold text-white shadow-xs hover:bg-sanway-tangerine-hover"
             >
               Distributor & OEM Enquiry
             </Link>

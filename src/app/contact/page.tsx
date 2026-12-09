@@ -54,22 +54,22 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-[#E0F5EA]">
-      <section className="relative overflow-hidden border-b border-[#D1FAE5] bg-gradient-to-br from-[#022C22] via-[#064E3B] to-[#047857] py-14 sm:py-20">
+    <div className="bg-sanway-pearl">
+      <section className="relative overflow-hidden border-b border-sanway-border bg-gradient-to-br from-sanway-deep via-sanway-dark to-sanway-emerald py-14 sm:py-20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#34D399]/20 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sanway-emerald-light/20 blur-3xl"
         />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealUp>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#FDBA74]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-sanway-tangerine-soft">
+              <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
               Customer & Factory Support
             </span>
-            <h1 className="mt-3 font-display text-4xl font-semibold text-[#ECFDF5] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-3 font-display text-4xl font-semibold text-sanway-pearl sm:text-5xl lg:text-6xl">
               Contact Us
             </h1>
-            <p className="mt-3 max-w-2xl text-sm text-[#A7F3D0] sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm text-sanway-pearl sm:text-base">
               Reach our Sonipat manufacturing unit for product support, spare jars, order assistance, or OEM inquiries.
             </p>
           </RevealUp>
@@ -79,39 +79,39 @@ export default function ContactPage() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <RevealLeft className="space-y-6 lg:col-span-5">
-            <div className="rounded-3xl border border-[#D1FAE5] bg-[#F2FBF7] p-7 sm:p-8 shadow-xs">
-              <h2 className="font-display text-2xl font-semibold text-[#064E3B]">
+            <div className="rounded-3xl border border-sanway-border bg-sanway-pearl p-7 sm:p-8 shadow-xs">
+              <h2 className="font-display text-2xl font-semibold text-sanway-dark">
                 {SANWAY_BRAND.legalName}
               </h2>
               <ul className="mt-6 space-y-5 text-sm">
                 <li className="flex items-start gap-3.5">
-                  <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#F97316]" />
+                  <MapPin className="mt-1 h-5 w-5 shrink-0 text-sanway-tangerine" />
                   <div>
-                    <p className="font-semibold text-[#064E3B]">Our Address</p>
-                    <p className="text-[#5B6B64] mt-0.5">
+                    <p className="font-semibold text-sanway-dark">Our Address</p>
+                    <p className="text-sanway-muted mt-0.5">
                       {SANWAY_BRAND.contact.address}
                     </p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
-                  <Phone className="mt-1 h-5 w-5 shrink-0 text-[#F97316]" />
+                  <Phone className="mt-1 h-5 w-5 shrink-0 text-sanway-tangerine" />
                   <div>
-                    <p className="font-semibold text-[#064E3B]">Phone Number</p>
+                    <p className="font-semibold text-sanway-dark">Phone Number</p>
                     <a
                       href={SANWAY_BRAND.contact.phoneHref}
-                      className="font-medium text-[#111C18] hover:text-[#047857] mt-0.5 block"
+                      className="font-medium text-sanway-ink hover:text-sanway-emerald mt-0.5 block"
                     >
                       {SANWAY_BRAND.contact.phoneDisplay}
                     </a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
-                  <Mail className="mt-1 h-5 w-5 shrink-0 text-[#F97316]" />
+                  <Mail className="mt-1 h-5 w-5 shrink-0 text-sanway-tangerine" />
                   <div>
-                    <p className="font-semibold text-[#064E3B]">Email</p>
+                    <p className="font-semibold text-sanway-dark">Email</p>
                     <a
                       href={`mailto:${SANWAY_BRAND.contact.email}`}
-                      className="font-medium text-[#111C18] hover:text-[#047857] mt-0.5 block break-all"
+                      className="font-medium text-sanway-ink hover:text-sanway-emerald mt-0.5 block break-all"
                     >
                       {SANWAY_BRAND.contact.email}
                     </a>
@@ -119,11 +119,11 @@ export default function ContactPage() {
                 </li>
               </ul>
 
-              <div className="mt-8 border-t border-[#D1FAE5] pt-5 text-xs text-[#5B6B64]">
+              <div className="mt-8 border-t border-sanway-border pt-5 text-xs text-sanway-muted">
                 Looking for bulk OEM manufacturing or regional dealership?{" "}
                 <Link
                   href="/distributor-enquiry"
-                  className="font-bold text-[#EA580C] underline"
+                  className="font-bold text-sanway-tangerine-hover underline"
                 >
                   Visit our Distributor Enquiry Desk →
                 </Link>
@@ -134,15 +134,15 @@ export default function ContactPage() {
           <RevealRight className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-[#D1FAE5] bg-white p-7 sm:p-10 shadow-xs"
+              className="rounded-3xl border border-sanway-border bg-white p-7 sm:p-10 shadow-xs"
             >
-              <h2 className="font-display text-2xl font-semibold text-[#064E3B] sm:text-3xl">
+              <h2 className="font-display text-2xl font-semibold text-sanway-dark sm:text-3xl">
                 Send Us a Message
               </h2>
 
               {successMsg && (
-                <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-[#047857] bg-[#F2FBF7] px-4 py-3.5 text-sm font-medium text-[#064E3B]">
-                  <CheckCircle2 className="h-5 w-5 text-[#047857] shrink-0" />
+                <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-sanway-emerald bg-sanway-pearl px-4 py-3.5 text-sm font-medium text-sanway-dark">
+                  <CheckCircle2 className="h-5 w-5 text-sanway-emerald shrink-0" />
                   <span>{successMsg}</span>
                 </div>
               )}
@@ -154,7 +154,7 @@ export default function ContactPage() {
 
               <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     Your Name *
                   </label>
                   <input
@@ -162,11 +162,11 @@ export default function ContactPage() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     Phone Number *
                   </label>
                   <input
@@ -174,33 +174,33 @@ export default function ContactPage() {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     Email Address
                   </label>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     Business / City (Optional)
                   </label>
                   <input
                     type="text"
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     Message *
                   </label>
                   <textarea
@@ -208,7 +208,7 @@ export default function ContactPage() {
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -216,7 +216,7 @@ export default function ContactPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-7 py-4 text-sm font-bold text-white shadow-sm hover:bg-[#EA580C] hover:shadow-md disabled:opacity-60 cursor-pointer"
+                className="mt-8 inline-flex items-center gap-2 rounded-xl bg-sanway-tangerine px-7 py-4 text-sm font-bold text-white shadow-sm hover:bg-sanway-tangerine-hover hover:shadow-md disabled:opacity-60 cursor-pointer"
               >
                 <Send className="h-4 w-4" />
                 <span>{loading ? "Sending..." : "Send Message"}</span>

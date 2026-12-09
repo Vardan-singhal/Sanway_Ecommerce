@@ -90,22 +90,22 @@ function DistributorFormInner() {
   };
 
   return (
-    <div className="bg-[#E0F5EA]">
-      <section className="relative overflow-hidden border-b border-[#D1FAE5] bg-gradient-to-br from-[#022C22] via-[#064E3B] to-[#047857] py-14 sm:py-20">
+    <div className="bg-sanway-pearl">
+      <section className="relative overflow-hidden border-b border-sanway-border bg-gradient-to-br from-sanway-deep via-sanway-dark to-sanway-emerald py-14 sm:py-20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#34D399]/20 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sanway-emerald-light/20 blur-3xl"
         />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealUp>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#34D399]/30 bg-[#065F46] px-3.5 py-1.5 text-xs font-bold text-[#FDBA74] shadow-2xs">
-              <Factory className="h-3.5 w-3.5 text-[#FDBA74]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-sanway-emerald-light/30 bg-sanway-dark px-3.5 py-1.5 text-xs font-bold text-sanway-tangerine-soft shadow-2xs">
+              <Factory className="h-3.5 w-3.5 text-sanway-tangerine-soft" />
               <span>B2B & OEM Manufacturing Desk</span>
             </div>
-            <h1 className="mt-4 font-display text-4xl font-semibold text-[#ECFDF5] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 font-display text-4xl font-semibold text-sanway-pearl sm:text-5xl lg:text-6xl">
               Distributor & OEM Partnership Enquiry
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A7F3D0] sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-sanway-pearl sm:text-base">
               SANWAY (MRP Home Appliances Pvt. Ltd.) partners with regional distributors, retail chains, and private-label appliance brands across India for custom OEM production and wholesale supply.
             </p>
           </RevealUp>
@@ -116,39 +116,39 @@ function DistributorFormInner() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Contact Details Sidebar */}
           <RevealLeft className="space-y-6 lg:col-span-4">
-            <div className="rounded-3xl border border-[#D1FAE5] bg-[#F2FBF7] p-7 sm:p-8 shadow-xs">
-              <h2 className="font-display text-2xl font-semibold text-[#064E3B]">
+            <div className="rounded-3xl border border-sanway-border bg-sanway-pearl p-7 sm:p-8 shadow-xs">
+              <h2 className="font-display text-2xl font-semibold text-sanway-dark">
                 Factory & OEM Contact
               </h2>
-              <ul className="mt-6 space-y-5 text-sm text-[#111C18]">
+              <ul className="mt-6 space-y-5 text-sm text-sanway-ink">
                 <li className="flex items-start gap-3.5">
-                  <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#F97316]" />
+                  <MapPin className="mt-1 h-5 w-5 shrink-0 text-sanway-tangerine" />
                   <div>
-                    <p className="font-semibold text-[#064E3B]">Our Address</p>
-                    <p className="text-xs text-[#5B6B64] mt-0.5">
+                    <p className="font-semibold text-sanway-dark">Our Address</p>
+                    <p className="text-xs text-sanway-muted mt-0.5">
                       {SANWAY_BRAND.contact.address}
                     </p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
-                  <Phone className="mt-1 h-5 w-5 shrink-0 text-[#F97316]" />
+                  <Phone className="mt-1 h-5 w-5 shrink-0 text-sanway-tangerine" />
                   <div>
-                    <p className="font-semibold text-[#064E3B]">Phone Number</p>
+                    <p className="font-semibold text-sanway-dark">Phone Number</p>
                     <a
                       href={SANWAY_BRAND.contact.phoneHref}
-                      className="text-xs font-medium text-[#111C18] hover:text-[#047857] mt-0.5 block"
+                      className="text-xs font-medium text-sanway-ink hover:text-sanway-emerald mt-0.5 block"
                     >
                       {SANWAY_BRAND.contact.phoneDisplay}
                     </a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
-                  <Mail className="mt-1 h-5 w-5 shrink-0 text-[#F97316]" />
+                  <Mail className="mt-1 h-5 w-5 shrink-0 text-sanway-tangerine" />
                   <div>
-                    <p className="font-semibold text-[#064E3B]">Email</p>
+                    <p className="font-semibold text-sanway-dark">Email</p>
                     <a
                       href={`mailto:${SANWAY_BRAND.contact.email}`}
-                      className="text-xs font-medium text-[#111C18] hover:text-[#047857] mt-0.5 block break-all"
+                      className="text-xs font-medium text-sanway-ink hover:text-sanway-emerald mt-0.5 block break-all"
                     >
                       {SANWAY_BRAND.contact.email}
                     </a>
@@ -159,9 +159,9 @@ function DistributorFormInner() {
               <button
                 type="button"
                 onClick={openWhatsApp}
-                className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl border border-[#047857] bg-white px-4 py-3 text-xs font-bold text-[#047857] transition-all hover:bg-[#047857] hover:text-white cursor-pointer shadow-2xs"
+                className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl border border-sanway-emerald bg-white px-4 py-3 text-xs font-bold text-sanway-emerald transition-all hover:bg-sanway-emerald hover:text-white cursor-pointer shadow-2xs"
               >
-                <MessageSquare className="h-4 w-4 text-[#F97316]" />
+                <MessageSquare className="h-4 w-4 text-sanway-tangerine" />
                 <span>Direct WhatsApp OEM Desk</span>
               </button>
             </div>
@@ -171,15 +171,15 @@ function DistributorFormInner() {
           <RevealRight className="lg:col-span-8">
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-[#D1FAE5] bg-white p-7 sm:p-10 shadow-xs"
+              className="rounded-3xl border border-sanway-border bg-white p-7 sm:p-10 shadow-xs"
             >
-              <h2 className="font-display text-2xl font-semibold text-[#064E3B] sm:text-3xl">
+              <h2 className="font-display text-2xl font-semibold text-sanway-dark sm:text-3xl">
                 Submit Business / OEM Specification
               </h2>
 
               {successMsg && (
-                <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-[#047857] bg-[#F2FBF7] px-4 py-3.5 text-sm font-medium text-[#064E3B]">
-                  <CheckCircle2 className="h-5 w-5 text-[#047857] shrink-0" />
+                <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-sanway-emerald bg-sanway-pearl px-4 py-3.5 text-sm font-medium text-sanway-dark">
+                  <CheckCircle2 className="h-5 w-5 text-sanway-emerald shrink-0" />
                   <span>{successMsg}</span>
                 </div>
               )}
@@ -191,7 +191,7 @@ function DistributorFormInner() {
 
               <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     Contact Person Name *
                   </label>
                   <input
@@ -200,11 +200,11 @@ function DistributorFormInner() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Full name"
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     Company / Brand / Business Name *
                   </label>
                   <input
@@ -213,11 +213,11 @@ function DistributorFormInner() {
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="Organization name"
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     Phone / WhatsApp Number *
                   </label>
                   <input
@@ -226,11 +226,11 @@ function DistributorFormInner() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98XXXXXXXX"
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     Business Email
                   </label>
                   <input
@@ -238,11 +238,11 @@ function DistributorFormInner() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="partner@company.com"
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     City & State
                   </label>
                   <input
@@ -250,17 +250,17 @@ function DistributorFormInner() {
                     value={cityState}
                     onChange={(e) => setCityState(e.target.value)}
                     placeholder="e.g., Delhi NCR / Jaipur, Rajasthan"
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     Estimated Batch / Monthly Volume
                   </label>
                   <select
                     value={estimatedVolume}
                     onChange={(e) => setEstimatedVolume(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   >
                     <option>50 - 100 Units (Pilot / Regional)</option>
                     <option>100 - 500 Units</option>
@@ -269,18 +269,18 @@ function DistributorFormInner() {
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     Product Category / Model of Interest
                   </label>
                   <input
                     type="text"
                     value={productInterest}
                     onChange={(e) => setProductInterest(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#111C18]">
+                  <label className="block text-xs font-semibold text-sanway-ink">
                     Requirements & Customization Notes *
                   </label>
                   <textarea
@@ -289,7 +289,7 @@ function DistributorFormInner() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share target models, OEM branding/colourway needs, or regional distribution territories..."
-                    className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]/40 px-4 py-3 text-sm focus:border-[#047857] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-sanway-border bg-sanway-pearl/40 px-4 py-3 text-sm focus:border-sanway-emerald focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -297,7 +297,7 @@ function DistributorFormInner() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-7 py-4 text-sm font-bold text-white shadow-sm hover:bg-[#EA580C] hover:shadow-md disabled:opacity-60 cursor-pointer"
+                className="mt-8 inline-flex items-center gap-2 rounded-xl bg-sanway-tangerine px-7 py-4 text-sm font-bold text-white shadow-sm hover:bg-sanway-tangerine-hover hover:shadow-md disabled:opacity-60 cursor-pointer"
               >
                 <Send className="h-4 w-4" />
                 <span>

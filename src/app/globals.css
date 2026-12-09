@@ -1,43 +1,68 @@
 @import "tailwindcss";
 
-:root {
-  /* SANWAY Signature Palette: Emerald + Mint + Tangerine */
-  --sanway-emerald: #047857;
-  --sanway-emerald-deep: #064E3B;
-  --sanway-emerald-darkest: #022C22;
-  --sanway-emerald-light: #10B981;
-  --sanway-emerald-mist: #D1FAE5;
-  --sanway-emerald-border: #D1FAE5;
+/* One font family for every page, including existing display and sans utilities. */
+@theme inline {
+  --font-sans: var(--font-sanway), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sanway), system-ui, -apple-system, sans-serif;
+  --color-sanway-emerald: var(--sanway-emerald);
+  --color-sanway-dark: var(--sanway-dark);
+  --color-sanway-deep: var(--sanway-deep);
+  --color-sanway-emerald-light: var(--sanway-emerald-light);
+  --color-sanway-pearl: var(--sanway-pearl);
+  --color-sanway-soft: var(--sanway-soft);
+  --color-sanway-border: var(--sanway-border);
+  --color-sanway-muted: var(--sanway-muted);
+  --color-sanway-ink: var(--sanway-ink);
+  --color-sanway-tangerine: var(--sanway-tangerine);
+  --color-sanway-tangerine-hover: var(--sanway-tangerine-hover);
+  --color-sanway-tangerine-soft: var(--sanway-tangerine-soft);
+  --color-sanway-tangerine-border: var(--sanway-tangerine-border);
+  --color-sanway-white: var(--sanway-white);
+}
 
+:root {
+  /* Shared Emerald, Pearl White, Dark Green and Tangerine palette. */
+  --sanway-emerald: #047857;
+  --sanway-dark: #064E3B;
+  --sanway-deep: #022C22;
+  --sanway-emerald-light: #10B981;
+  --sanway-pearl: #F8FAF9;
+  --sanway-soft: #EEF5F1;
+  --sanway-border: #DDE7E2;
+  --sanway-muted: #5B6B64;
+  --sanway-ink: #111C18;
   --sanway-tangerine: #F97316;
   --sanway-tangerine-hover: #EA580C;
-  --sanway-tangerine-soft: #FFF7ED;
-  --sanway-tangerine-border: #FED7AA;
-
+  --sanway-tangerine-soft: #FFF3EA;
+  --sanway-tangerine-border: #FFD7BD;
   --sanway-white: #FFFFFF;
-  --sanway-ink: #111C18;
-  --sanway-muted: #5B6B64;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color: #111C18;
-    background-color: #E0F5EA;
+    color: var(--sanway-ink);
+    background-color: var(--sanway-pearl);
   }
 
   body {
-    background-color: #E0F5EA;
-    color: #111C18;
-    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    background-color: var(--sanway-pearl);
+    color: var(--sanway-ink);
+    font-family: var(--font-sanway), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, .font-display {
-    font-family: var(--font-display), Georgia, serif;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sanway), system-ui, -apple-system, sans-serif;
+    font-style: normal;
+    font-weight: 600;
     letter-spacing: -0.018em;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
   }
 }
 
@@ -46,21 +71,21 @@
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid #D1FAE5;
+  border: 1px solid var(--sanway-border);
 }
 
 .glass-badge {
-  background: rgba(242, 251, 247, 0.9);
+  background: rgba(248, 250, 249, 0.9);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid #D1FAE5;
+  border: 1px solid var(--sanway-border);
 }
 
 /* Subtle architectural grid background */
 .emerald-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(110, 231, 183, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(110, 231, 183, 0.12) 1px, transparent 1px);
+    linear-gradient(to right, rgba(4, 120, 87, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(4, 120, 87, 0.12) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -126,14 +151,14 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F2FBF7;
+  background: var(--sanway-pearl);
 }
 ::-webkit-scrollbar-thumb {
-  background: #059669;
+  background: var(--sanway-emerald);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #F97316;
+  background: var(--sanway-tangerine);
 }
 
 /* Subtle skeleton shimmer */
@@ -146,7 +171,8 @@
   }
 }
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #F2FBF7 25%, #D1FAE5 50%, #FFF7ED 75%);
+  background: linear-gradient(90deg, var(--sanway-pearl) 25%, var(--sanway-border) 50%, var(--sanway-pearl) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.6s infinite linear;
 }
+/* Brand colors are shared by all pages through the sanway utilities above. */

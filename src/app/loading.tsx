@@ -9,7 +9,7 @@ export default function Loading() {
         {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
           <div
             key={i}
-            className="h-80 rounded-2xl border border-[#D1FAE5] skeleton-shimmer"
+            className="h-80 rounded-2xl border border-sanway-border skeleton-shimmer"
           />
         ))}
       </div>

@@ -139,11 +139,11 @@ export function ProductCatalogClient({
     <div className="space-y-6">
       {/* Search inside products */}
       <div>
-        <label className="block text-xs font-bold uppercase tracking-[0.12em] text-[#064E3B]">
+        <label className="block text-xs font-bold uppercase tracking-[0.12em] text-sanway-dark">
           Search Models
         </label>
         <div className="relative mt-2.5">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5B6B64]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-sanway-muted" />
           <input
             type="search"
             value={searchQuery}
@@ -152,15 +152,15 @@ export function ProductCatalogClient({
               setCurrentPage(1);
             }}
             placeholder="Model name or code..."
-            className="w-full rounded-xl border border-[#D1FAE5] bg-white py-2.5 pl-9 pr-3 text-sm text-[#111C18] focus:border-[#047857] focus:outline-none"
+            className="w-full rounded-xl border border-sanway-border bg-white py-2.5 pl-9 pr-3 text-sm text-sanway-ink focus:border-sanway-emerald focus:outline-none"
           />
         </div>
       </div>
 
       {/* Category Filter */}
       {!lockCategory && (
-        <div className="border-t border-[#D1FAE5] pt-5">
-          <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#064E3B]">
+        <div className="border-t border-sanway-border pt-5">
+          <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-sanway-dark">
             Categories
           </h3>
           <ul className="mt-3 space-y-1.5">
@@ -173,16 +173,16 @@ export function ProductCatalogClient({
                 }}
                 className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-all cursor-pointer ${
                   selectedCategory === "all"
-                    ? "bg-[#047857] text-white shadow-xs"
-                    : "text-[#111C18] hover:bg-[#F2FBF7]"
+                    ? "bg-sanway-emerald text-white shadow-xs"
+                    : "text-sanway-ink hover:bg-sanway-pearl"
                 }`}
               >
                 <span>All Appliances</span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
                     selectedCategory === "all"
-                      ? "bg-[#F97316] text-white"
-                      : "bg-[#F2FBF7] text-[#047857]"
+                      ? "bg-sanway-tangerine text-white"
+                      : "bg-sanway-pearl text-sanway-emerald"
                   }`}
                 >
                   {products.length}
@@ -204,16 +204,16 @@ export function ProductCatalogClient({
                     }}
                     className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-all cursor-pointer ${
                       active
-                        ? "bg-[#047857] text-white shadow-xs"
-                        : "text-[#111C18] hover:bg-[#F2FBF7]"
+                        ? "bg-sanway-emerald text-white shadow-xs"
+                        : "text-sanway-ink hover:bg-sanway-pearl"
                     }`}
                   >
                     <span>{cat.name}</span>
                     <span
                       className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
                         active
-                          ? "bg-[#F97316] text-white"
-                          : "bg-[#F2FBF7] text-[#047857]"
+                          ? "bg-sanway-tangerine text-white"
+                          : "bg-sanway-pearl text-sanway-emerald"
                       }`}
                     >
                       {count}
@@ -227,8 +227,8 @@ export function ProductCatalogClient({
       )}
 
       {/* Availability Filter */}
-      <div className="border-t border-[#D1FAE5] pt-5">
-        <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#064E3B]">
+      <div className="border-t border-sanway-border pt-5">
+        <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-sanway-dark">
           Availability
         </h3>
         <div className="mt-3 space-y-2">
@@ -239,7 +239,7 @@ export function ProductCatalogClient({
           ].map((opt) => (
             <label
               key={opt.value}
-              className="flex items-center gap-2.5 text-sm text-[#111C18] cursor-pointer"
+              className="flex items-center gap-2.5 text-sm text-sanway-ink cursor-pointer"
             >
               <input
                 type="radio"
@@ -249,7 +249,7 @@ export function ProductCatalogClient({
                   setAvailabilityFilter(opt.value);
                   setCurrentPage(1);
                 }}
-                className="accent-[#F97316]"
+                className="accent-sanway-tangerine"
               />
               <span>{opt.label}</span>
             </label>
@@ -258,8 +258,8 @@ export function ProductCatalogClient({
       </div>
 
       {/* Price Filter */}
-      <div className="border-t border-[#D1FAE5] pt-5">
-        <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#064E3B]">
+      <div className="border-t border-sanway-border pt-5">
+        <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-sanway-dark">
           Pricing Filter
         </h3>
         <div className="mt-3 space-y-2">
@@ -271,7 +271,7 @@ export function ProductCatalogClient({
           ].map((opt) => (
             <label
               key={opt.value}
-              className="flex items-center gap-2.5 text-sm text-[#111C18] cursor-pointer"
+              className="flex items-center gap-2.5 text-sm text-sanway-ink cursor-pointer"
             >
               <input
                 type="radio"
@@ -281,7 +281,7 @@ export function ProductCatalogClient({
                   setPriceFilter(opt.value);
                   setCurrentPage(1);
                 }}
-                className="accent-[#F97316]"
+                className="accent-sanway-tangerine"
               />
               <span>{opt.label}</span>
             </label>
@@ -292,7 +292,7 @@ export function ProductCatalogClient({
       <button
         type="button"
         onClick={resetFilters}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-4 py-2.5 text-xs font-bold text-[#EA580C] transition-colors hover:bg-[#F97316] hover:text-white cursor-pointer"
+        className="flex w-full items-center justify-center gap-2 rounded-xl border border-sanway-tangerine-border bg-sanway-tangerine-soft px-4 py-2.5 text-xs font-bold text-sanway-tangerine-hover transition-colors hover:bg-sanway-tangerine hover:text-white cursor-pointer"
       >
         <RotateCcw className="h-3.5 w-3.5" />
         <span>Reset Filters</span>
@@ -301,23 +301,23 @@ export function ProductCatalogClient({
   );
 
   return (
-    <div className="bg-[#E0F5EA]">
+    <div className="bg-sanway-pearl">
       {/* Header Banner */}
-      <section className="relative overflow-hidden border-b border-[#D1FAE5] bg-gradient-to-br from-[#022C22] via-[#064E3B] to-[#047857] py-12 sm:py-16">
+      <section className="relative overflow-hidden border-b border-sanway-border bg-gradient-to-br from-sanway-deep via-sanway-dark to-sanway-emerald py-12 sm:py-16">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#34D399]/20 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-sanway-emerald-light/20 blur-3xl"
         />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealUp>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#FDBA74]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-sanway-tangerine-soft">
+              <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
               SANWAY Product Collection
             </span>
-            <h1 className="mt-2 font-display text-3xl font-semibold text-[#ECFDF5] sm:text-4xl lg:text-5xl">
+            <h1 className="mt-2 font-display text-3xl font-semibold text-sanway-pearl sm:text-4xl lg:text-5xl">
               {pageTitle}
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A7F3D0] sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-sanway-pearl sm:text-base">
               {pageDescription}
             </p>
           </RevealUp>
@@ -329,10 +329,10 @@ export function ProductCatalogClient({
         <div className="flex flex-col gap-8 lg:flex-row">
           {/* Desktop Sidebar Filters */}
           <aside className="hidden w-64 shrink-0 lg:block">
-            <RevealLeft className="sticky top-32 rounded-3xl border border-[#D1FAE5] bg-[#F2FBF7]/60 p-6 shadow-2xs">
-              <div className="mb-4 flex items-center gap-2 border-b border-[#D1FAE5] pb-3">
-                <SlidersHorizontal className="h-4 w-4 text-[#F97316]" />
-                <h2 className="font-sans text-sm font-bold text-[#064E3B]">
+            <RevealLeft className="sticky top-32 rounded-3xl border border-sanway-border bg-sanway-pearl/60 p-6 shadow-2xs">
+              <div className="mb-4 flex items-center gap-2 border-b border-sanway-border pb-3">
+                <SlidersHorizontal className="h-4 w-4 text-sanway-tangerine" />
+                <h2 className="font-sans text-sm font-bold text-sanway-dark">
                   Filter Appliances
                 </h2>
               </div>
@@ -344,19 +344,19 @@ export function ProductCatalogClient({
           <div className="flex-1 min-w-0">
             {/* Toolbar */}
             <RevealUp>
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D1FAE5] bg-[#F2FBF7]/70 px-5 py-3.5 shadow-2xs">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sanway-border bg-sanway-pearl/70 px-5 py-3.5 shadow-2xs">
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={() => setMobileFilterOpen(true)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#D1FAE5] bg-white px-3.5 py-2 text-xs font-semibold text-[#047857] lg:hidden cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-sanway-border bg-white px-3.5 py-2 text-xs font-semibold text-sanway-emerald lg:hidden cursor-pointer"
                   >
-                    <Filter className="h-3.5 w-3.5 text-[#F97316]" />
+                    <Filter className="h-3.5 w-3.5 text-sanway-tangerine" />
                     <span>Filters</span>
                   </button>
-                  <p className="text-xs font-medium text-[#5B6B64] sm:text-sm">
+                  <p className="text-xs font-medium text-sanway-muted sm:text-sm">
                     Showing{" "}
-                    <span className="font-bold text-[#047857]">
+                    <span className="font-bold text-sanway-emerald">
                       {filteredProducts.length}
                     </span>{" "}
                     {filteredProducts.length === 1 ? "appliance" : "appliances"}
@@ -366,7 +366,7 @@ export function ProductCatalogClient({
                 <div className="flex items-center gap-2">
                   <label
                     htmlFor="sort-select"
-                    className="text-xs font-medium text-[#5B6B64] hidden sm:inline"
+                    className="text-xs font-medium text-sanway-muted hidden sm:inline"
                   >
                     Sort by:
                   </label>
@@ -374,7 +374,7 @@ export function ProductCatalogClient({
                     id="sort-select"
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="rounded-xl border border-[#D1FAE5] bg-white px-3.5 py-2 text-xs font-semibold text-[#111C18] focus:border-[#047857] focus:outline-none sm:text-sm shadow-2xs"
+                    className="rounded-xl border border-sanway-border bg-white px-3.5 py-2 text-xs font-semibold text-sanway-ink focus:border-sanway-emerald focus:outline-none sm:text-sm shadow-2xs"
                   >
                     <option value="popular">Popularity</option>
                     <option value="newest">Newest Models</option>
@@ -387,17 +387,17 @@ export function ProductCatalogClient({
 
             {/* Product Grid (2 cols mobile, 3 cols desktop beside sidebar) */}
             {paginatedProducts.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-[#D1FAE5] bg-[#F2FBF7]/40 p-12 text-center">
-                <h3 className="font-display text-2xl font-semibold text-[#064E3B]">
+              <div className="rounded-3xl border border-dashed border-sanway-border bg-sanway-pearl/40 p-12 text-center">
+                <h3 className="font-display text-2xl font-semibold text-sanway-dark">
                   No Matching Appliances Found
                 </h3>
-                <p className="mt-2 text-sm text-[#5B6B64]">
+                <p className="mt-2 text-sm text-sanway-muted">
                   Try adjusting your search keywords or clearing active filters.
                 </p>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3 text-sm font-bold text-white hover:bg-[#EA580C] cursor-pointer"
+                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-sanway-tangerine px-6 py-3 text-sm font-bold text-white hover:bg-sanway-tangerine-hover cursor-pointer"
                 >
                   <RotateCcw className="h-4 w-4" />
                   <span>Clear All Filters</span>
@@ -437,7 +437,7 @@ export function ProductCatalogClient({
                   type="button"
                   disabled={safePage === 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="rounded-xl border border-[#D1FAE5] bg-white px-4 py-2 text-xs font-semibold text-[#047857] disabled:opacity-40 hover:bg-[#F2FBF7] cursor-pointer"
+                  className="rounded-xl border border-sanway-border bg-white px-4 py-2 text-xs font-semibold text-sanway-emerald disabled:opacity-40 hover:bg-sanway-pearl cursor-pointer"
                 >
                   Previous
                 </button>
@@ -449,8 +449,8 @@ export function ProductCatalogClient({
                       onClick={() => setCurrentPage(page)}
                       className={`h-10 w-10 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         page === safePage
-                          ? "bg-[#F97316] text-white shadow-xs"
-                          : "border border-[#D1FAE5] bg-white text-[#111C18] hover:bg-[#F2FBF7]"
+                          ? "bg-sanway-tangerine text-white shadow-xs"
+                          : "border border-sanway-border bg-white text-sanway-ink hover:bg-sanway-pearl"
                       }`}
                     >
                       {page}
@@ -463,7 +463,7 @@ export function ProductCatalogClient({
                   onClick={() =>
                     setCurrentPage((p) => Math.min(totalPages, p + 1))
                   }
-                  className="rounded-xl border border-[#D1FAE5] bg-white px-4 py-2 text-xs font-semibold text-[#047857] disabled:opacity-40 hover:bg-[#F2FBF7] cursor-pointer"
+                  className="rounded-xl border border-sanway-border bg-white px-4 py-2 text-xs font-semibold text-sanway-emerald disabled:opacity-40 hover:bg-sanway-pearl cursor-pointer"
                 >
                   Next
                 </button>
@@ -482,7 +482,7 @@ export function ProductCatalogClient({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileFilterOpen(false)}
-              className="fixed inset-0 bg-[#064E3B]/45 backdrop-blur-xs"
+              className="fixed inset-0 bg-sanway-dark/45 backdrop-blur-xs"
             />
             <motion.div
               initial={{ x: "-100%" }}
@@ -491,14 +491,14 @@ export function ProductCatalogClient({
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10 flex h-full w-full max-w-xs flex-col bg-white p-6 shadow-2xl overflow-y-auto"
             >
-              <div className="mb-5 flex items-center justify-between border-b border-[#D1FAE5] pb-3">
-                <h2 className="font-sans text-base font-bold text-[#064E3B]">
+              <div className="mb-5 flex items-center justify-between border-b border-sanway-border pb-3">
+                <h2 className="font-sans text-base font-bold text-sanway-dark">
                   Filter Products
                 </h2>
                 <button
                   type="button"
                   onClick={() => setMobileFilterOpen(false)}
-                  className="rounded-lg border border-[#D1FAE5] p-1.5 text-[#111C18]"
+                  className="rounded-lg border border-sanway-border p-1.5 text-sanway-ink"
                 >
                   <X className="h-4 w-4" />
                 </button>

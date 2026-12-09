@@ -123,13 +123,13 @@ export function ProductDetailClient({
   return (
     <div className="bg-white pb-20 lg:pb-0">
       {/* Breadcrumb Bar */}
-      <div className="border-b border-[#D1FAE5] bg-[#F2FBF7]/80">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-3.5 text-xs text-[#5B6B64] sm:px-6 lg:px-8">
-          <Link href="/" className="hover:text-[#047857] transition-colors">
+      <div className="border-b border-sanway-border bg-sanway-pearl/80">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-3.5 text-xs text-sanway-muted sm:px-6 lg:px-8">
+          <Link href="/" className="hover:text-sanway-emerald transition-colors">
             Home
           </Link>
           <span>/</span>
-          <Link href="/shop" className="hover:text-[#047857] transition-colors">
+          <Link href="/shop" className="hover:text-sanway-emerald transition-colors">
             Shop All
           </Link>
           {category && (
@@ -137,14 +137,14 @@ export function ProductDetailClient({
               <span>/</span>
               <Link
                 href={`/category/${category.slug}`}
-                className="hover:text-[#047857] transition-colors"
+                className="hover:text-sanway-emerald transition-colors"
               >
                 {category.name}
               </Link>
             </>
           )}
           <span>/</span>
-          <span className="font-semibold text-[#047857]">{product.name}</span>
+          <span className="font-semibold text-sanway-emerald">{product.name}</span>
         </div>
       </div>
 
@@ -158,10 +158,10 @@ export function ProductDetailClient({
                 onClick={() => setZoomed((z) => !z)}
                 onMouseMove={handleMouseMove}
                 onMouseLeave={() => setZoomed(false)}
-                className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#D1FAE5] bg-gradient-to-b from-white via-white to-[#F2FBF7]/50 p-6 sm:p-12 cursor-zoom-in shadow-sm hover:border-[#047857]/60 hover:shadow-lg transition-all"
+                className="relative aspect-square w-full overflow-hidden rounded-3xl border border-sanway-border bg-gradient-to-b from-white via-white to-sanway-pearl/50 p-6 sm:p-12 cursor-zoom-in shadow-sm hover:border-sanway-emerald/60 hover:shadow-lg transition-all"
               >
-                <div className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-xl border border-[#FED7AA] bg-[#FFF7ED]/95 px-3 py-1.5 text-[11px] font-bold text-[#EA580C] shadow-2xs backdrop-blur-xs">
-                  <ZoomIn className="h-3.5 w-3.5 text-[#F97316]" />
+                <div className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-xl border border-sanway-tangerine-border bg-sanway-tangerine-soft/95 px-3 py-1.5 text-[11px] font-bold text-sanway-tangerine-hover shadow-2xs backdrop-blur-xs">
+                  <ZoomIn className="h-3.5 w-3.5 text-sanway-tangerine" />
                   <span>{zoomed ? "Click to Reset" : "Click to Zoom"}</span>
                 </div>
 
@@ -193,8 +193,8 @@ export function ProductDetailClient({
                       }}
                       className={`h-20 w-20 overflow-hidden rounded-2xl border bg-white p-2.5 transition-all cursor-pointer ${
                         idx === activeImageIdx
-                          ? "border-[#F97316] ring-2 ring-[#FED7AA] shadow-xs"
-                          : "border-[#D1FAE5] hover:border-[#047857]"
+                          ? "border-sanway-tangerine ring-2 ring-sanway-tangerine-border shadow-xs"
+                          : "border-sanway-border hover:border-sanway-emerald"
                       }`}
                     >
                       <img
@@ -213,11 +213,11 @@ export function ProductDetailClient({
           <div className="lg:col-span-6">
             <RevealRight>
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-lg border border-[#D1FAE5] bg-[#F2FBF7] px-3.5 py-1 text-xs font-bold tracking-wider text-[#047857]">
+                <span className="rounded-lg border border-sanway-border bg-sanway-pearl px-3.5 py-1 text-xs font-bold tracking-wider text-sanway-emerald">
                   {product.modelCode}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FFF7ED] border border-[#FED7AA] px-3 py-1 text-xs font-semibold text-[#EA580C]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#F97316]" />
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-sanway-tangerine-soft border border-sanway-tangerine-border px-3 py-1 text-xs font-semibold text-sanway-tangerine-hover">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-sanway-tangerine" />
                   {product.availability === "IN_STOCK"
                     ? "Available for Order"
                     : product.availability.replace(/_/g, " ")}
@@ -225,9 +225,9 @@ export function ProductDetailClient({
                 {avgRating && (
                   <a
                     href="#reviews"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111C18]"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-sanway-ink"
                   >
-                    <Star className="h-3.5 w-3.5 fill-[#F97316] text-[#F97316]" />
+                    <Star className="h-3.5 w-3.5 fill-sanway-tangerine text-sanway-tangerine" />
                     <span>
                       {avgRating} ({reviews.length}{" "}
                       {reviews.length === 1 ? "review" : "reviews"})
@@ -236,15 +236,15 @@ export function ProductDetailClient({
                 )}
               </div>
 
-              <h1 className="mt-4 font-display text-3xl font-semibold text-[#064E3B] sm:text-4xl lg:text-[2.95rem]">
+              <h1 className="mt-4 font-display text-3xl font-semibold text-sanway-dark sm:text-4xl lg:text-[2.95rem]">
                 {product.name}
               </h1>
 
               {/* Pricing */}
-              <div className="mt-5 rounded-2xl border border-[#D1FAE5] bg-gradient-to-r from-[#F2FBF7] to-[#FFF7ED]/50 p-5 shadow-2xs">
+              <div className="mt-5 rounded-2xl border border-sanway-border bg-gradient-to-r from-sanway-pearl to-sanway-tangerine-soft/50 p-5 shadow-2xs">
                 {product.priceInr !== null ? (
                   <div className="flex items-baseline gap-3">
-                    <span className="text-3xl font-bold text-[#047857]">
+                    <span className="text-3xl font-bold text-sanway-emerald">
                       ₹
                       {(
                         product.discountPriceInr ?? product.priceInr
@@ -252,34 +252,34 @@ export function ProductDetailClient({
                     </span>
                     {product.discountPriceInr &&
                       product.discountPriceInr < product.priceInr && (
-                        <span className="text-base text-[#5B6B64] line-through">
+                        <span className="text-base text-sanway-muted line-through">
                           ₹{product.priceInr.toLocaleString("en-IN")}
                         </span>
                       )}
-                    <span className="text-xs text-[#5B6B64]">
+                    <span className="text-xs text-sanway-muted">
                       (Standard transit packaging included)
                     </span>
                   </div>
                 ) : (
                   <div>
-                    <p className="text-base font-bold text-[#047857]">
+                    <p className="text-base font-bold text-sanway-emerald">
                       Direct & OEM Pricing Configured Upon Request
                     </p>
-                    <p className="mt-1 text-xs text-[#5B6B64]">
+                    <p className="mt-1 text-xs text-sanway-muted">
                       Add to Cart to submit a verified Proforma / Retail Order Request, or request bulk OEM pricing directly from our Sonipat manufacturing team.
                     </p>
                   </div>
                 )}
               </div>
 
-              <p className="mt-6 text-base leading-relaxed text-[#5B6B64]">
+              <p className="mt-6 text-base leading-relaxed text-sanway-muted">
                 {product.shortDescription}
               </p>
 
               {/* Key Specifications Summary */}
-              <div className="mt-7 rounded-2xl border border-[#D1FAE5] bg-white p-6 shadow-2xs">
-                <h2 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#F97316]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
+              <div className="mt-7 rounded-2xl border border-sanway-border bg-white p-6 shadow-2xs">
+                <h2 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-sanway-tangerine">
+                  <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
                   Key Specifications
                 </h2>
                 <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -288,12 +288,12 @@ export function ProductDetailClient({
                     .map(([key, val]) => (
                       <div
                         key={key}
-                        className="border-b border-[#F2FBF7] pb-2.5"
+                        className="border-b border-sanway-pearl pb-2.5"
                       >
-                        <dt className="text-[11px] font-medium text-[#5B6B64]">
+                        <dt className="text-[11px] font-medium text-sanway-muted">
                           {key}
                         </dt>
-                        <dd className="text-xs font-semibold text-[#111C18] sm:text-sm">
+                        <dd className="text-xs font-semibold text-sanway-ink sm:text-sm">
                           {val}
                         </dd>
                       </div>
@@ -303,23 +303,23 @@ export function ProductDetailClient({
 
               {/* Quantity & CTA Buttons: Emerald + Tangerine */}
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <div className="flex items-center rounded-xl border border-[#D1FAE5] bg-[#F2FBF7]">
+                <div className="flex items-center rounded-xl border border-sanway-border bg-sanway-pearl">
                   <button
                     type="button"
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
                     aria-label="Decrease quantity"
-                    className="p-3 text-[#047857] hover:bg-[#D1FAE5]/60 rounded-l-xl cursor-pointer"
+                    className="p-3 text-sanway-emerald hover:bg-sanway-pearl/60 rounded-l-xl cursor-pointer"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
-                  <span className="w-12 text-center text-sm font-bold text-[#111C18]">
+                  <span className="w-12 text-center text-sm font-bold text-sanway-ink">
                     {qty}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQty((q) => q + 1)}
                     aria-label="Increase quantity"
-                    className="p-3 text-[#047857] hover:bg-[#D1FAE5]/60 rounded-r-xl cursor-pointer"
+                    className="p-3 text-sanway-emerald hover:bg-sanway-pearl/60 rounded-r-xl cursor-pointer"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -328,16 +328,16 @@ export function ProductDetailClient({
                 <button
                   type="button"
                   onClick={() => addToCart(product, qty)}
-                  className="flex flex-1 min-w-[160px] items-center justify-center gap-2 rounded-xl bg-[#047857] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#064E3B] cursor-pointer"
+                  className="flex flex-1 min-w-[160px] items-center justify-center gap-2 rounded-xl bg-sanway-emerald px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-sanway-dark cursor-pointer"
                 >
-                  <ShoppingBag className="h-4 w-4 text-[#FED7AA]" />
+                  <ShoppingBag className="h-4 w-4 text-sanway-tangerine-border" />
                   <span>Add to Cart</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleBuyNow}
-                  className="flex flex-1 min-w-[140px] items-center justify-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#EA580C] cursor-pointer"
+                  className="flex flex-1 min-w-[140px] items-center justify-center gap-2 rounded-xl bg-sanway-tangerine px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-sanway-tangerine-hover cursor-pointer"
                 >
                   <span>Buy Now</span>
                   <ArrowRight className="h-4 w-4" />
@@ -349,8 +349,8 @@ export function ProductDetailClient({
                   aria-label="Toggle wishlist"
                   className={`flex h-12 w-12 items-center justify-center rounded-xl border transition-all cursor-pointer ${
                     wishlisted
-                      ? "border-[#F97316] bg-[#F97316] text-white shadow-xs"
-                      : "border-[#D1FAE5] bg-white text-[#111C18] hover:border-[#F97316] hover:text-[#F97316]"
+                      ? "border-sanway-tangerine bg-sanway-tangerine text-white shadow-xs"
+                      : "border-sanway-border bg-white text-sanway-ink hover:border-sanway-tangerine hover:text-sanway-tangerine"
                   }`}
                 >
                   <Heart
@@ -360,14 +360,14 @@ export function ProductDetailClient({
               </div>
 
               {/* OEM & Certification Trust Strip */}
-              <div className="mt-8 grid grid-cols-1 gap-4 border-t border-[#D1FAE5] pt-6 sm:grid-cols-2">
-                <div className="flex items-start gap-3 rounded-2xl bg-[#F2FBF7] p-4 border border-[#D1FAE5]">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#047857]" />
+              <div className="mt-8 grid grid-cols-1 gap-4 border-t border-sanway-border pt-6 sm:grid-cols-2">
+                <div className="flex items-start gap-3 rounded-2xl bg-sanway-pearl p-4 border border-sanway-border">
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-sanway-emerald" />
                   <div className="text-xs">
-                    <p className="font-bold text-[#064E3B]">
+                    <p className="font-bold text-sanway-dark">
                       Certifications ({product.certifications.join(", ")})
                     </p>
-                    <p className="mt-0.5 text-[#5B6B64]">
+                    <p className="mt-0.5 text-sanway-muted">
                       Applied strictly per official certification documentation & model scope.
                     </p>
                   </div>
@@ -377,14 +377,14 @@ export function ProductDetailClient({
                   href={`/distributor-enquiry?model=${encodeURIComponent(
                     product.name
                   )}`}
-                  className="flex items-start gap-3 rounded-2xl bg-[#FFF7ED] p-4 border border-[#FED7AA] transition-colors hover:border-[#F97316]"
+                  className="flex items-start gap-3 rounded-2xl bg-sanway-tangerine-soft p-4 border border-sanway-tangerine-border transition-colors hover:border-sanway-tangerine"
                 >
-                  <Factory className="mt-0.5 h-5 w-5 shrink-0 text-[#F97316]" />
+                  <Factory className="mt-0.5 h-5 w-5 shrink-0 text-sanway-tangerine" />
                   <div className="text-xs">
-                    <p className="font-bold text-[#EA580C]">
+                    <p className="font-bold text-sanway-tangerine-hover">
                       Bulk / OEM Branding Available
                     </p>
-                    <p className="mt-0.5 text-[#5B6B64]">
+                    <p className="mt-0.5 text-sanway-muted">
                       Request OEM customization or distributor pricing →
                     </p>
                   </div>
@@ -396,33 +396,33 @@ export function ProductDetailClient({
       </section>
 
       {/* BELOW PRODUCT INFO: Overview, Key Features, Specs, Gallery, Reviews, Related */}
-      <section className="border-t border-[#D1FAE5] bg-[#F2FBF7]/50 py-18">
+      <section className="border-t border-sanway-border bg-sanway-pearl/50 py-18">
         <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">
           {/* Overview & Key Features */}
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <RevealLeft className="rounded-3xl border border-[#D1FAE5] bg-white p-7 sm:p-10 lg:col-span-7 shadow-2xs">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#F97316]">
+            <RevealLeft className="rounded-3xl border border-sanway-border bg-white p-7 sm:p-10 lg:col-span-7 shadow-2xs">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-sanway-tangerine">
                 Product Overview
               </span>
-              <h2 className="mt-2 font-display text-2xl font-semibold text-[#064E3B] sm:text-3xl">
+              <h2 className="mt-2 font-display text-2xl font-semibold text-sanway-dark sm:text-3xl">
                 Designed for Everyday Kitchen Endurance
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#5B6B64] sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-sanway-muted sm:text-base">
                 {product.overview}
               </p>
             </RevealLeft>
 
-            <RevealRight className="rounded-3xl border border-[#D1FAE5] bg-white p-7 sm:p-10 lg:col-span-5 shadow-2xs">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#F97316]">
+            <RevealRight className="rounded-3xl border border-sanway-border bg-white p-7 sm:p-10 lg:col-span-5 shadow-2xs">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-sanway-tangerine">
                 Key Features
               </span>
               <ul className="mt-5 space-y-3.5">
                 {product.features.map((feat) => (
                   <li
                     key={feat}
-                    className="flex items-start gap-3 text-sm text-[#111C18]"
+                    className="flex items-start gap-3 text-sm text-sanway-ink"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#047857]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sanway-emerald" />
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -432,25 +432,25 @@ export function ProductDetailClient({
 
           {/* Technical Specifications Table */}
           <RevealUp>
-            <div className="rounded-3xl border border-[#D1FAE5] bg-white p-7 sm:p-10 shadow-2xs">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#F97316]">
+            <div className="rounded-3xl border border-sanway-border bg-white p-7 sm:p-10 shadow-2xs">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-sanway-tangerine">
                 Technical Specifications
               </span>
-              <h2 className="mt-2 font-display text-2xl font-semibold text-[#064E3B] sm:text-3xl">
+              <h2 className="mt-2 font-display text-2xl font-semibold text-sanway-dark sm:text-3xl">
                 Model Specifications & Documentation
               </h2>
-              <div className="mt-6 overflow-hidden rounded-2xl border border-[#D1FAE5]">
+              <div className="mt-6 overflow-hidden rounded-2xl border border-sanway-border">
                 <table className="w-full text-left text-sm">
-                  <tbody className="divide-y divide-[#D1FAE5]">
+                  <tbody className="divide-y divide-sanway-border">
                     {Object.entries(product.specs).map(([key, value], i) => (
                       <tr
                         key={key}
-                        className={i % 2 === 0 ? "bg-[#F2FBF7]/60" : "bg-white"}
+                        className={i % 2 === 0 ? "bg-sanway-pearl/60" : "bg-white"}
                       >
-                        <th className="w-2/5 px-5 py-3.5 font-semibold text-[#064E3B]">
+                        <th className="w-2/5 px-5 py-3.5 font-semibold text-sanway-dark">
                           {key}
                         </th>
-                        <td className="px-5 py-3.5 text-[#111C18]">{value}</td>
+                        <td className="px-5 py-3.5 text-sanway-ink">{value}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -462,18 +462,18 @@ export function ProductDetailClient({
           {/* Product Gallery */}
           {images.length > 0 && (
             <ClipReveal>
-              <div className="rounded-3xl border border-[#D1FAE5] bg-white p-7 sm:p-10 shadow-2xs">
-                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#F97316]">
+              <div className="rounded-3xl border border-sanway-border bg-white p-7 sm:p-10 shadow-2xs">
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-sanway-tangerine">
                   Product Gallery
                 </span>
-                <h2 className="mt-2 font-display text-2xl font-semibold text-[#064E3B] sm:text-3xl">
+                <h2 className="mt-2 font-display text-2xl font-semibold text-sanway-dark sm:text-3xl">
                   Authentic Studio Views
                 </h2>
                 <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
                   {images.map((img, i) => (
                     <div
                       key={`${img}-gal-${i}`}
-                      className="flex aspect-[4/3] items-center justify-center rounded-2xl border border-[#D1FAE5] bg-[#F2FBF7]/30 p-8 hover:bg-white transition-colors"
+                      className="flex aspect-[4/3] items-center justify-center rounded-2xl border border-sanway-border bg-sanway-pearl/30 p-8 hover:bg-white transition-colors"
                     >
                       <img
                         src={img}
@@ -491,19 +491,19 @@ export function ProductDetailClient({
           <RevealUp>
             <div
               id="reviews"
-              className="rounded-3xl border border-[#D1FAE5] bg-white p-7 sm:p-10 shadow-2xs"
+              className="rounded-3xl border border-sanway-border bg-white p-7 sm:p-10 shadow-2xs"
             >
               <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-5">
-                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#F97316]">
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-sanway-tangerine">
                     User Reviews
                   </span>
-                  <h2 className="mt-2 font-display text-2xl font-semibold text-[#064E3B] sm:text-3xl">
+                  <h2 className="mt-2 font-display text-2xl font-semibold text-sanway-dark sm:text-3xl">
                     {reviews.length > 0
                       ? `${avgRating} out of 5 (${reviews.length} Reviews)`
                       : "Customer Reviews"}
                   </h2>
-                  <p className="mt-2 text-sm text-[#5B6B64]">
+                  <p className="mt-2 text-sm text-sanway-muted">
                     {reviews.length === 0
                       ? "No verified customer reviews have been submitted for this model yet."
                       : "Verified feedback submitted by SANWAY customers."}
@@ -511,13 +511,13 @@ export function ProductDetailClient({
 
                   <form
                     onSubmit={handleReviewSubmit}
-                    className="mt-7 space-y-4 rounded-2xl border border-[#D1FAE5] bg-[#F2FBF7] p-6"
+                    className="mt-7 space-y-4 rounded-2xl border border-sanway-border bg-sanway-pearl p-6"
                   >
-                    <h3 className="text-sm font-bold text-[#064E3B]">
+                    <h3 className="text-sm font-bold text-sanway-dark">
                       Write a Review for {product.name}
                     </h3>
                     {reviewMsg && (
-                      <p className="text-xs font-semibold text-[#047857]">
+                      <p className="text-xs font-semibold text-sanway-emerald">
                         {reviewMsg}
                       </p>
                     )}
@@ -528,7 +528,7 @@ export function ProductDetailClient({
                     )}
 
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-medium text-[#111C18] mr-2">
+                      <span className="text-xs font-medium text-sanway-ink mr-2">
                         Rating:
                       </span>
                       {[1, 2, 3, 4, 5].map((star) => (
@@ -541,8 +541,8 @@ export function ProductDetailClient({
                           <Star
                             className={`h-4 w-4 ${
                               star <= rating
-                                ? "fill-[#F97316] text-[#F97316]"
-                                : "text-[#D1FAE5]"
+                                ? "fill-sanway-tangerine text-sanway-tangerine"
+                                : "text-sanway-pearl"
                             }`}
                           />
                         </button>
@@ -555,14 +555,14 @@ export function ProductDetailClient({
                       value={authorName}
                       onChange={(e) => setAuthorName(e.target.value)}
                       placeholder="Your Name *"
-                      className="w-full rounded-xl border border-[#D1FAE5] bg-white px-3.5 py-2.5 text-sm focus:border-[#047857] focus:outline-none"
+                      className="w-full rounded-xl border border-sanway-border bg-white px-3.5 py-2.5 text-sm focus:border-sanway-emerald focus:outline-none"
                     />
                     <input
                       type="text"
                       value={authorLocation}
                       onChange={(e) => setAuthorLocation(e.target.value)}
                       placeholder="City / State (optional)"
-                      className="w-full rounded-xl border border-[#D1FAE5] bg-white px-3.5 py-2.5 text-sm focus:border-[#047857] focus:outline-none"
+                      className="w-full rounded-xl border border-sanway-border bg-white px-3.5 py-2.5 text-sm focus:border-sanway-emerald focus:outline-none"
                     />
                     <input
                       type="text"
@@ -570,7 +570,7 @@ export function ProductDetailClient({
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       placeholder="Review Headline *"
-                      className="w-full rounded-xl border border-[#D1FAE5] bg-white px-3.5 py-2.5 text-sm focus:border-[#047857] focus:outline-none"
+                      className="w-full rounded-xl border border-sanway-border bg-white px-3.5 py-2.5 text-sm focus:border-sanway-emerald focus:outline-none"
                     />
                     <textarea
                       required
@@ -578,12 +578,12 @@ export function ProductDetailClient({
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
                       placeholder="Share your honest experience *"
-                      className="w-full rounded-xl border border-[#D1FAE5] bg-white px-3.5 py-2.5 text-sm focus:border-[#047857] focus:outline-none"
+                      className="w-full rounded-xl border border-sanway-border bg-white px-3.5 py-2.5 text-sm focus:border-sanway-emerald focus:outline-none"
                     />
                     <button
                       type="submit"
                       disabled={submittingReview}
-                      className="w-full rounded-xl bg-[#F97316] py-3 text-sm font-bold text-white hover:bg-[#EA580C] disabled:opacity-60 cursor-pointer shadow-xs"
+                      className="w-full rounded-xl bg-sanway-tangerine py-3 text-sm font-bold text-white hover:bg-sanway-tangerine-hover disabled:opacity-60 cursor-pointer shadow-xs"
                     >
                       {submittingReview ? "Submitting..." : "Submit Review"}
                     </button>
@@ -592,14 +592,14 @@ export function ProductDetailClient({
 
                 <div className="lg:col-span-7 space-y-4">
                   {reviews.length === 0 ? (
-                    <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-[#D1FAE5] bg-[#F2FBF7]/40 p-10 text-center text-sm text-[#5B6B64]">
+                    <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-sanway-border bg-sanway-pearl/40 p-10 text-center text-sm text-sanway-muted">
                       Be the first to review the SANWAY {product.name}.
                     </div>
                   ) : (
                     reviews.map((rev) => (
                       <article
                         key={rev.id}
-                        className="rounded-2xl border border-[#D1FAE5] bg-[#F2FBF7]/40 p-6"
+                        className="rounded-2xl border border-sanway-border bg-sanway-pearl/40 p-6"
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-0.5">
@@ -608,23 +608,23 @@ export function ProductDetailClient({
                                 key={s}
                                 className={`h-4 w-4 ${
                                   s <= rev.rating
-                                    ? "fill-[#F97316] text-[#F97316]"
-                                    : "text-[#D1FAE5]"
+                                    ? "fill-sanway-tangerine text-sanway-tangerine"
+                                    : "text-sanway-pearl"
                                 }`}
                               />
                             ))}
                           </div>
-                          <span className="text-xs text-[#5B6B64]">
+                          <span className="text-xs text-sanway-muted">
                             {new Date(rev.createdAt).toLocaleDateString("en-IN")}
                           </span>
                         </div>
-                        <h4 className="mt-2.5 font-semibold text-[#111C18]">
+                        <h4 className="mt-2.5 font-semibold text-sanway-ink">
                           {rev.title}
                         </h4>
-                        <p className="mt-2 text-sm text-[#5B6B64] leading-relaxed">
+                        <p className="mt-2 text-sm text-sanway-muted leading-relaxed">
                           {rev.comment}
                         </p>
-                        <p className="mt-4 text-xs font-semibold text-[#047857]">
+                        <p className="mt-4 text-xs font-semibold text-sanway-emerald">
                           {rev.authorName}
                           {rev.authorLocation ? ` · ${rev.authorLocation}` : ""}
                         </p>
@@ -640,12 +640,12 @@ export function ProductDetailClient({
           {related.length > 0 && (
             <RevealUp>
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-2xl font-semibold text-[#064E3B] sm:text-3xl">
+                <h2 className="font-display text-2xl font-semibold text-sanway-dark sm:text-3xl">
                   Related Appliances
                 </h2>
                 <Link
                   href="/shop"
-                  className="text-sm font-bold text-[#F97316] hover:text-[#EA580C]"
+                  className="text-sm font-bold text-sanway-tangerine hover:text-sanway-tangerine-hover"
                 >
                   View All →
                 </Link>
@@ -663,12 +663,12 @@ export function ProductDetailClient({
       </section>
 
       {/* Mobile Sticky Add to Cart */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-between gap-3 border-t border-[#D1FAE5] bg-white/95 px-4 py-3 backdrop-blur-md lg:hidden">
+      <div className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-between gap-3 border-t border-sanway-border bg-white/95 px-4 py-3 backdrop-blur-md lg:hidden">
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-[#064E3B]">
+          <p className="truncate text-sm font-bold text-sanway-dark">
             {product.name}
           </p>
-          <p className="text-xs font-semibold text-[#EA580C]">
+          <p className="text-xs font-semibold text-sanway-tangerine-hover">
             {product.priceInr !== null
               ? `₹${(
                   product.discountPriceInr ?? product.priceInr
@@ -679,7 +679,7 @@ export function ProductDetailClient({
         <button
           type="button"
           onClick={() => addToCart(product, qty)}
-          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#F97316] px-5 py-2.5 text-sm font-bold text-white shadow-sm"
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-sanway-tangerine px-5 py-2.5 text-sm font-bold text-white shadow-sm"
         >
           <ShoppingBag className="h-4 w-4" />
           <span>Add to Cart</span>

@@ -260,9 +260,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-[#047857] bg-[#064E3B] px-4 py-3 text-sm font-medium text-white shadow-2xl"
+            className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-sanway-emerald bg-sanway-dark px-4 py-3 text-sm font-medium text-white shadow-2xl"
           >
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#F97316]" />
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-sanway-tangerine" />
             <span>{t.text}</span>
           </div>
         ))}

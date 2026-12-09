@@ -42,18 +42,18 @@ function TrackOrderInner() {
   };
 
   return (
-    <div className="bg-[#E0F5EA]">
-      <section className="border-b border-[#D1FAE5] bg-gradient-to-br from-[#022C22] via-[#064E3B] to-[#047857] py-12 sm:py-16">
+    <div className="bg-sanway-pearl">
+      <section className="border-b border-sanway-border bg-gradient-to-br from-sanway-deep via-sanway-dark to-sanway-emerald py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealUp>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#FDBA74]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-sanway-tangerine-soft">
+              <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
               Dispatch & Proforma Lookup
             </span>
-            <h1 className="mt-2 font-display text-3xl font-semibold text-[#ECFDF5] sm:text-5xl">
+            <h1 className="mt-2 font-display text-3xl font-semibold text-sanway-pearl sm:text-5xl">
               Track Your Order
             </h1>
-            <p className="mt-2 max-w-xl text-sm text-[#A7F3D0]">
+            <p className="mt-2 max-w-xl text-sm text-sanway-pearl">
               Enter your SANWAY Order Reference (e.g., SW-2026-XXXXXX) along with the email or mobile number used at checkout.
             </p>
           </RevealUp>
@@ -64,11 +64,11 @@ function TrackOrderInner() {
         <RevealUp>
           <form
             onSubmit={handleLookup}
-            className="rounded-3xl border border-[#D1FAE5] bg-[#F2FBF7]/70 p-6 sm:p-8 shadow-2xs"
+            className="rounded-3xl border border-sanway-border bg-sanway-pearl/70 p-6 sm:p-8 shadow-2xs"
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-[#111C18]">
+                <label className="block text-xs font-semibold text-sanway-ink">
                   Order Reference Number *
                 </label>
                 <input
@@ -77,11 +77,11 @@ function TrackOrderInner() {
                   value={orderNumber}
                   onChange={(e) => setOrderNumber(e.target.value)}
                   placeholder="SW-2026-XXXXXX"
-                  className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-white px-3.5 py-2.5 text-sm uppercase focus:border-[#047857] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-sanway-border bg-white px-3.5 py-2.5 text-sm uppercase focus:border-sanway-emerald focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#111C18]">
+                <label className="block text-xs font-semibold text-sanway-ink">
                   Email or Mobile Number *
                 </label>
                 <input
@@ -90,7 +90,7 @@ function TrackOrderInner() {
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
                   placeholder="Email or phone used at checkout"
-                  className="mt-1.5 w-full rounded-xl border border-[#D1FAE5] bg-white px-3.5 py-2.5 text-sm focus:border-[#047857] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-sanway-border bg-white px-3.5 py-2.5 text-sm focus:border-sanway-emerald focus:outline-none"
                 />
               </div>
             </div>
@@ -98,7 +98,7 @@ function TrackOrderInner() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3 text-sm font-bold text-white shadow-xs hover:bg-[#EA580C] disabled:opacity-60 cursor-pointer"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-sanway-tangerine px-6 py-3 text-sm font-bold text-white shadow-xs hover:bg-sanway-tangerine-hover disabled:opacity-60 cursor-pointer"
             >
               <PackageSearch className="h-4 w-4" />
               <span>{loading ? "Checking..." : "Track Order"}</span>
@@ -112,47 +112,47 @@ function TrackOrderInner() {
 
         {order && (
           <RevealScale className="mt-8">
-            <div className="rounded-3xl border border-[#D1FAE5] bg-white p-6 sm:p-8 shadow-md">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F2FBF7] pb-4">
+            <div className="rounded-3xl border border-sanway-border bg-white p-6 sm:p-8 shadow-md">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-sanway-pearl pb-4">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-sanway-tangerine">
                     Order Reference
                   </p>
-                  <h2 className="font-display text-2xl font-semibold text-[#064E3B]">
+                  <h2 className="font-display text-2xl font-semibold text-sanway-dark">
                     {order.orderNumber}
                   </h2>
                 </div>
-                <div className="inline-flex items-center gap-2 rounded-xl bg-[#FFF7ED] px-3.5 py-2 text-xs font-bold text-[#EA580C] border border-[#FED7AA]">
-                  <Truck className="h-4 w-4 text-[#F97316]" />
+                <div className="inline-flex items-center gap-2 rounded-xl bg-sanway-tangerine-soft px-3.5 py-2 text-xs font-bold text-sanway-tangerine-hover border border-sanway-tangerine-border">
+                  <Truck className="h-4 w-4 text-sanway-tangerine" />
                   <span>{order.orderStatus.replace(/_/g, " ")}</span>
                 </div>
               </div>
 
               <div className="mt-5 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                 <div>
-                  <p className="text-xs text-[#5B6B64]">Customer</p>
-                  <p className="font-semibold text-[#111C18]">
+                  <p className="text-xs text-sanway-muted">Customer</p>
+                  <p className="font-semibold text-sanway-ink">
                     {order.customerName}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#5B6B64]">Payment State</p>
-                  <p className="font-semibold text-[#047857]">
+                  <p className="text-xs text-sanway-muted">Payment State</p>
+                  <p className="font-semibold text-sanway-emerald">
                     {order.paymentStatus.replace(/_/g, " ")} (
                     {order.paymentMethod})
                   </p>
                 </div>
                 <div className="sm:col-span-2">
-                  <p className="text-xs text-[#5B6B64]">Delivery Address</p>
-                  <p className="font-medium text-[#111C18]">
+                  <p className="text-xs text-sanway-muted">Delivery Address</p>
+                  <p className="font-medium text-sanway-ink">
                     {order.address}, {order.city}, {order.state} -{" "}
                     {order.pinCode}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-[#D1FAE5] pt-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#064E3B]">
+              <div className="mt-6 border-t border-sanway-border pt-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-sanway-dark">
                   Items in Order
                 </p>
                 <ul className="mt-3 space-y-2">
@@ -161,11 +161,11 @@ function TrackOrderInner() {
                       key={`${item.productSlug}-${idx}`}
                       className="flex items-center justify-between text-sm"
                     >
-                      <span className="flex items-center gap-2 text-[#111C18]">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#047857]" />
+                      <span className="flex items-center gap-2 text-sanway-ink">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-sanway-emerald" />
                         {item.name} ({item.modelCode}) × {item.quantity}
                       </span>
-                      <span className="font-bold text-[#047857]">
+                      <span className="font-bold text-sanway-emerald">
                         {item.unitPriceInr !== null
                           ? `₹${(
                               item.unitPriceInr * item.quantity

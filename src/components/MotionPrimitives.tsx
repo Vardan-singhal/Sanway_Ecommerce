@@ -20,7 +20,7 @@ export function ScrollProgressBar() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[3.5px] bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#F97316] origin-left z-[100] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[3.5px] bg-gradient-to-r from-sanway-dark via-sanway-emerald to-sanway-tangerine origin-left z-[100] pointer-events-none"
     />
   );
 }
@@ -282,7 +282,7 @@ export function BackToTopButton() {
       transition={{ duration: 0.25 }}
       onClick={scrollToTop}
       aria-label="Scroll to top of page"
-      className={`fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#064E3B] text-white shadow-xl transition-transform hover:scale-105 hover:bg-[#047857] cursor-pointer ${
+      className={`fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-sanway-dark text-white shadow-xl transition-transform hover:scale-105 hover:bg-sanway-emerald cursor-pointer ${
         visible ? "pointer-events-auto" : "pointer-events-none"
       }`}
     >
@@ -303,7 +303,7 @@ export function BackToTopButton() {
           cy="24"
           r="21"
           fill="none"
-          stroke="#F97316"
+          stroke="var(--sanway-tangerine)"
           strokeWidth="2.5"
           strokeLinecap="round"
           style={{ pathLength }}

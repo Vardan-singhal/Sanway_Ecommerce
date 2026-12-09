@@ -37,26 +37,26 @@ export function NewsletterSection() {
   };
 
   return (
-    <section className="border-t border-[#D1FAE5] bg-[#A7F3D0] py-18 sm:py-22">
+    <section className="border-t border-sanway-border bg-sanway-pearl py-18 sm:py-22">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealScale>
-          <div className="relative overflow-hidden rounded-3xl border border-[#047857] bg-gradient-to-br from-[#064E3B] via-[#047857] to-[#064E3B] px-6 py-12 text-white shadow-2xl sm:px-12 lg:py-16">
+          <div className="relative overflow-hidden rounded-3xl border border-sanway-emerald bg-gradient-to-br from-sanway-dark via-sanway-emerald to-sanway-dark px-6 py-12 text-white shadow-2xl sm:px-12 lg:py-16">
             {/* Subtle Tangerine radial accent */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#F97316]/25 blur-3xl"
+              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sanway-tangerine/25 blur-3xl"
             />
 
             <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-6">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#F97316]/20 border border-[#F97316]/40 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#FED7AA]">
-                  <Mail className="h-3.5 w-3.5 text-[#F97316]" />
+                <span className="inline-flex items-center gap-2 rounded-full bg-sanway-tangerine/20 border border-sanway-tangerine/40 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-sanway-tangerine-border">
+                  <Mail className="h-3.5 w-3.5 text-sanway-tangerine" />
                   <span>SANWAY Dispatch</span>
                 </span>
                 <h2 className="mt-3 font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">
                   Stay Connected With SANWAY
                 </h2>
-                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#D1FAE5] sm:text-base">
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-sanway-pearl sm:text-base">
                   Receive new appliance model releases, E-Catalogue updates, seasonal offers, and OEM manufacturing news straight from our Sonipat facility.
                 </p>
               </div>
@@ -73,12 +73,12 @@ export function NewsletterSection() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
                     aria-label="Email address for SANWAY newsletter"
-                    className="flex-1 rounded-xl border border-white/20 bg-white px-4 py-3.5 text-sm text-[#111C18] placeholder:text-[#5B6B64] shadow-sm focus:border-[#F97316] focus:outline-none"
+                    className="flex-1 rounded-xl border border-white/20 bg-white px-4 py-3.5 text-sm text-sanway-ink placeholder:text-sanway-muted shadow-sm focus:border-sanway-tangerine focus:outline-none"
                   />
                   <button
                     type="submit"
                     disabled={loading}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#EA580C] disabled:opacity-60 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-sanway-tangerine px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-sanway-tangerine-hover disabled:opacity-60 cursor-pointer"
                   >
                     <span>{loading ? "Subscribing..." : "Subscribe"}</span>
                     <ArrowRight className="h-4 w-4" />
@@ -86,13 +86,13 @@ export function NewsletterSection() {
                 </form>
 
                 {message && (
-                  <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-[#FED7AA]">
-                    <CheckCircle2 className="h-4 w-4 text-[#F97316]" />
+                  <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-sanway-tangerine-border">
+                    <CheckCircle2 className="h-4 w-4 text-sanway-tangerine" />
                     <span>{message}</span>
                   </p>
                 )}
                 {error && (
-                  <p className="mt-3 text-xs font-semibold text-[#FED7AA]">{error}</p>
+                  <p className="mt-3 text-xs font-semibold text-sanway-tangerine-border">{error}</p>
                 )}
               </div>
             </div>

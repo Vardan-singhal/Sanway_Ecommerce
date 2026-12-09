@@ -21,24 +21,24 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#E0F5EA]">
+    <div className="bg-sanway-pearl">
       {/* Header */}
-      <section className="relative overflow-hidden border-b border-[#D1FAE5] bg-gradient-to-br from-[#022C22] via-[#064E3B] to-[#047857] py-16 sm:py-24">
+      <section className="relative overflow-hidden border-b border-sanway-border bg-gradient-to-br from-sanway-deep via-sanway-dark to-sanway-emerald py-16 sm:py-24">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#34D399]/20 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sanway-emerald-light/20 blur-3xl"
         />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealUp>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#34D399]/30 bg-[#065F46] px-3.5 py-1.5 text-xs font-bold text-[#FDBA74] shadow-2xs">
-              <Factory className="h-3.5 w-3.5 text-[#FDBA74]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-sanway-emerald-light/30 bg-sanway-dark px-3.5 py-1.5 text-xs font-bold text-sanway-tangerine-soft shadow-2xs">
+              <Factory className="h-3.5 w-3.5 text-sanway-tangerine-soft" />
               <span>{SANWAY_BRAND.legalName}</span>
             </div>
-            <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-tight text-[#ECFDF5] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-tight text-sanway-pearl sm:text-5xl lg:text-6xl">
               Engineering Quality.{" "}
-              <span className="text-[#6EE7B7]">Delivering Reliability.</span>
+              <span className="text-sanway-pearl">Delivering Reliability.</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A7F3D0] sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-sanway-pearl sm:text-lg">
               {SANWAY_BRAND.shortAbout}
             </p>
           </RevealUp>
@@ -49,27 +49,27 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 py-18 sm:px-6 lg:px-8 overflow-hidden">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <RevealLeft className="lg:col-span-6">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#F97316]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-sanway-tangerine">
+              <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
               Mission Statement
             </span>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-[#064E3B] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2 font-display text-3xl font-semibold text-sanway-dark sm:text-4xl lg:text-5xl">
               India’s Trusted Home Appliance & OEM Manufacturing Partner
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#5B6B64]">
+            <p className="mt-4 text-base leading-relaxed text-sanway-muted">
               {SANWAY_BRAND.mission}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/manufacturing"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#047857] px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#064E3B]"
+                className="inline-flex items-center gap-2 rounded-xl bg-sanway-emerald px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-sanway-dark"
               >
-                <Factory className="h-4 w-4 text-[#FED7AA]" />
+                <Factory className="h-4 w-4 text-sanway-tangerine-border" />
                 <span>Explore Manufacturing</span>
               </Link>
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#EA580C]"
+                className="inline-flex items-center gap-2 rounded-xl bg-sanway-tangerine px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-sanway-tangerine-hover"
               >
                 <span>Browse Products</span>
                 <ArrowRight className="h-4 w-4" />
@@ -79,7 +79,7 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-2 gap-5 lg:col-span-6">
             <ParallaxBox offset={20}>
-              <div className="overflow-hidden rounded-3xl border border-[#D1FAE5] bg-[#F2FBF7] aspect-[4/5] shadow-md group">
+              <div className="overflow-hidden rounded-3xl border border-sanway-border bg-sanway-pearl aspect-[4/5] shadow-md group">
                 <img
                   src="/images/sanway/manufacturing/moulding.webp"
                   alt="SANWAY Injection Moulding"
@@ -88,7 +88,7 @@ export default function AboutPage() {
               </div>
             </ParallaxBox>
             <ParallaxBox offset={-20} className="mt-8">
-              <div className="overflow-hidden rounded-3xl border border-[#D1FAE5] bg-[#F2FBF7] aspect-[4/5] shadow-md group">
+              <div className="overflow-hidden rounded-3xl border border-sanway-border bg-sanway-pearl aspect-[4/5] shadow-md group">
                 <img
                   src="/images/sanway/manufacturing/toolroom.webp"
                   alt="SANWAY Tool Room"
@@ -101,15 +101,15 @@ export default function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="border-t border-[#D1FAE5] bg-[#F2FBF7] py-18 sm:py-24">
+      <section className="border-t border-sanway-border bg-sanway-pearl py-18 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealUp>
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#F97316]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-sanway-tangerine">
+                <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
                 Guiding Principles
               </span>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-[#064E3B] sm:text-4xl lg:text-5xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold text-sanway-dark sm:text-4xl lg:text-5xl">
                 SANWAY Core Values
               </h2>
             </div>
@@ -118,15 +118,15 @@ export default function AboutPage() {
           <StaggerContainer className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {SANWAY_BRAND.coreValues.map((val, i) => (
               <StaggerItem key={val.title}>
-                <div className="rounded-3xl border border-[#D1FAE5] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#F97316]/60 hover:shadow-md h-full flex flex-col justify-between">
+                <div className="rounded-3xl border border-sanway-border bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-sanway-tangerine/60 hover:shadow-md h-full flex flex-col justify-between">
                   <div>
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF7ED] border border-[#FED7AA] text-xs font-bold text-[#EA580C]">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sanway-tangerine-soft border border-sanway-tangerine-border text-xs font-bold text-sanway-tangerine-hover">
                       0{i + 1}
                     </span>
-                    <h3 className="mt-4 font-display text-2xl font-semibold text-[#064E3B]">
+                    <h3 className="mt-4 font-display text-2xl font-semibold text-sanway-dark">
                       {val.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#5B6B64]">
+                    <p className="mt-3 text-sm leading-relaxed text-sanway-muted">
                       {val.description}
                     </p>
                   </div>
@@ -138,15 +138,15 @@ export default function AboutPage() {
       </section>
 
       {/* Why Partners & Households Choose SANWAY */}
-      <section className="border-t border-[#D1FAE5] bg-white py-18 sm:py-24">
+      <section className="border-t border-sanway-border bg-white py-18 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealUp>
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#F97316]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-sanway-tangerine">
+                <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
                 Competitive Advantage
               </span>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-[#064E3B] sm:text-4xl lg:text-5xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold text-sanway-dark sm:text-4xl lg:text-5xl">
                 Why Leading Brands & Homes Choose SANWAY
               </h2>
             </div>
@@ -180,14 +180,14 @@ export default function AboutPage() {
               },
             ].map((item) => (
               <StaggerItem key={item.title}>
-                <div className="rounded-2xl border border-[#D1FAE5] bg-[#F2FBF7]/50 p-7 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:border-[#047857] hover:shadow-md h-full">
-                  <div className="flex items-center gap-2.5 text-[#064E3B]">
-                    <CheckCircle2 className="h-5 w-5 text-[#F97316] shrink-0" />
+                <div className="rounded-2xl border border-sanway-border bg-sanway-pearl/50 p-7 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:border-sanway-emerald hover:shadow-md h-full">
+                  <div className="flex items-center gap-2.5 text-sanway-dark">
+                    <CheckCircle2 className="h-5 w-5 text-sanway-tangerine shrink-0" />
                     <h3 className="font-sans text-base font-bold">
                       {item.title}
                     </h3>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5B6B64]">
+                  <p className="mt-3 text-sm leading-relaxed text-sanway-muted">
                     {item.desc}
                   </p>
                 </div>
@@ -196,22 +196,22 @@ export default function AboutPage() {
           </StaggerContainer>
 
           <RevealScale className="mt-14">
-            <div className="relative overflow-hidden flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-[#047857] bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#064E3B] p-8 sm:p-10 text-white shadow-2xl">
+            <div className="relative overflow-hidden flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-sanway-emerald bg-gradient-to-r from-sanway-dark via-sanway-emerald to-sanway-dark p-8 sm:p-10 text-white shadow-2xl">
               <div className="max-w-xl">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#F97316]/20 border border-[#F97316]/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#FED7AA]">
-                  <ShieldCheck className="h-4 w-4 text-[#F97316]" />
+                <div className="inline-flex items-center gap-2 rounded-full bg-sanway-tangerine/20 border border-sanway-tangerine/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sanway-tangerine-border">
+                  <ShieldCheck className="h-4 w-4 text-sanway-tangerine" />
                   <span>Ready to Partner?</span>
                 </div>
                 <h3 className="mt-3 font-display text-2xl font-semibold sm:text-3xl">
                   Connect with our Sonipat Manufacturing & OEM Desk
                 </h3>
-                <p className="mt-2 text-xs text-[#D1FAE5]">
+                <p className="mt-2 text-xs text-sanway-pearl">
                   Speak directly with engineering and commercial heads for private-label mixer grinders and appliances.
                 </p>
               </div>
               <Link
                 href="/distributor-enquiry"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-7 py-4 text-sm font-bold text-white shadow-lg hover:bg-[#EA580C] transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-xl bg-sanway-tangerine px-7 py-4 text-sm font-bold text-white shadow-lg hover:bg-sanway-tangerine-hover transition-all hover:-translate-y-0.5"
               >
                 <span>Submit OEM / Distributor Enquiry</span>
                 <ArrowRight className="h-4 w-4" />

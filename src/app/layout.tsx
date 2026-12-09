@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
 import { Header } from "@/components/Header";
@@ -10,17 +10,10 @@ import { QuickViewModal } from "@/components/QuickViewModal";
 import { ScrollProgressBar, BackToTopButton } from "@/components/MotionPrimitives";
 import { SANWAY_BRAND } from "@/data/brand";
 
-const displayFont = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
-
 const sansFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
+  variable: "--font-sanway",
   display: "swap",
 });
 
@@ -83,8 +76,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <html lang="en" className={`${displayFont.variable} ${sansFont.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#E0F5EA] text-[#111C18] antialiased selection:bg-[#FFF7ED] selection:text-[#EA580C]">
+    <html lang="en" className={sansFont.variable}>
+      <body className="min-h-screen flex flex-col bg-sanway-pearl text-sanway-ink antialiased selection:bg-sanway-tangerine-soft selection:text-sanway-tangerine-hover">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
