@@ -20,6 +20,7 @@ interface ProductCatalogClientProps {
   categories: CategoryRecord[];
   initialCategory?: string;
   initialQuery?: string;
+  resetHref?: string;
   pageTitle: string;
   pageDescription: string;
   lockCategory?: boolean;
@@ -32,6 +33,7 @@ export function ProductCatalogClient({
   categories,
   initialCategory = "all",
   initialQuery = "",
+  resetHref = "/shop",
   pageTitle,
   pageDescription,
   lockCategory = false,
@@ -131,7 +133,7 @@ export function ProductCatalogClient({
     setSortBy("popular");
     setCurrentPage(1);
     if (!lockCategory && initialQuery) {
-      router.push("/shop");
+      router.push(resetHref);
     }
   };
 

@@ -37,7 +37,7 @@ export function NewsletterSection() {
   };
 
   return (
-    <section className="border-t border-sanway-border bg-sanway-pearl py-18 sm:py-22">
+    <section aria-labelledby="newsletter-heading" className="border-t border-sanway-border bg-sanway-pearl py-18 sm:py-22">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealScale>
           <div className="relative overflow-hidden rounded-3xl border border-sanway-emerald bg-gradient-to-br from-sanway-dark via-sanway-emerald to-sanway-dark px-6 py-12 text-white shadow-2xl sm:px-12 lg:py-16">
@@ -53,8 +53,8 @@ export function NewsletterSection() {
                   <Mail className="h-3.5 w-3.5 text-sanway-tangerine" />
                   <span>SANWAY Dispatch</span>
                 </span>
-                <h2 className="mt-3 font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">
-                  Stay Connected With SANWAY
+                <h2 id="newsletter-heading" className="mt-3 font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">
+                  SANWAY Newsletter
                 </h2>
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-sanway-pearl sm:text-base">
                   Receive new appliance model releases, E-Catalogue updates, seasonal offers, and OEM manufacturing news straight from our Sonipat facility.

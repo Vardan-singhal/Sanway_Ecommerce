@@ -10,11 +10,9 @@ export function FeaturedShowcaseClient({
 }: {
   products: ProductWithRating[];
 }) {
-  const displayed = products.filter((product) => product.isFeatured).slice(0, 8);
-
   return (
     <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-      {displayed.map((product, index) => (
+      {products.map((product, index) => (
         <motion.div
           key={product.slug}
           initial={{ opacity: 0, y: 24, scale: 0.96 }}

@@ -1,0 +1,24 @@
+:global(html):has(.page) {
+  --home-header-height: var(--site-header-height, 10.875rem);
+  scroll-padding-top: var(--home-header-height);
+}
+
+.page {
+  --home-panel-height: calc(100svh - var(--home-header-height));
+}
+
+@media (min-width: 1024px) {
+  :global(html):has(.page) {
+    --home-header-height: var(--site-header-height, 8.6875rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html):has(.page) {
+    scroll-snap-type: y proximity;
+  }
+
+  .page > [data-home-snap] {
+    scroll-snap-align: start;
+  }
+}

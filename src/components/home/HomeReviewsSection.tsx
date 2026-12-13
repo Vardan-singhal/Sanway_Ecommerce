@@ -84,7 +84,7 @@ export function HomeReviewsSection({
                 Customer & Partner Feedback
               </span>
               <h2 id="testimonials-heading" className="mt-2 font-display text-3xl font-semibold text-sanway-dark sm:text-4xl lg:text-5xl">
-                Testimonials
+                Customer Reviews
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-sanway-muted sm:text-base">
                 Experiences shared by SANWAY appliance owners and business partners.
