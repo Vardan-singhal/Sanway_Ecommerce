@@ -9,21 +9,11 @@
   min-block-size: var(--panel-height);
   align-items: center;
   overflow: clip;
-  border-block-start: 2px solid #064231;
-  background: radial-gradient(ellipse at 39% 43%, #f9fcfa 10%, #e1efe9 92%);
+  border-block-start: 2px solid transparent;
+  background:
+    linear-gradient(#f2eee5, transparent clamp(0.9rem, 2.8vw, 3rem)),
+    radial-gradient(ellipse at 39% 43%, #f9fcfa 10%, #e1efe9 92%);
   color: var(--green);
-}
-
-.section::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto auto;
-  width: clamp(7rem, 15.8vw, 22rem);
-  height: clamp(4rem, 11.8 * var(--unit), 17rem);
-  border-end-start-radius: 100%;
-  background: radial-gradient(ellipse 150% 177% at -22% 164%, transparent 87%, #c4e5de 87.4% 97%, #076447 97.3%);
-  content: "";
-  pointer-events: none;
 }
 
 .content {
@@ -49,8 +39,8 @@
   gap: 0.5em;
   color: #bc4b00;
   font-size: clamp(0.66rem, 1.02 * var(--unit), 1.36rem);
-  font-weight: 800;
-  letter-spacing: 0.09em;
+  font-weight: 650;
+  letter-spacing: var(--home-eyebrow-tracking);
   line-height: 1.2;
   text-transform: uppercase;
 }
@@ -66,10 +56,10 @@
 
 .header h2 {
   margin-top: 0.22em;
-  font-size: clamp(2rem, 3.48 * var(--unit), 4.85rem);
-  font-weight: 800;
-  letter-spacing: -0.052em;
-  line-height: 1.02;
+  font-size: clamp(2rem, 3.48 * var(--unit), 3rem);
+  font-weight: 700;
+  letter-spacing: var(--home-heading-tracking);
+  line-height: 1.12;
 }
 
 .header h2 span { color: #087253; }
@@ -78,9 +68,9 @@
   margin-top: 0.58em;
   color: #404b47;
   font-size: clamp(0.83rem, 1.21 * var(--unit), 1.61rem);
-  font-weight: 550;
-  letter-spacing: -0.023em;
-  line-height: 1.36;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.45;
 }
 
 .summary::after {
@@ -98,14 +88,15 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  gap: 0.65em;
+  gap: var(--home-space-2);
   padding: 0.85em 1.12em;
   border-radius: clamp(0.68rem, 1.23 * var(--unit), 1.65rem);
   font-size: clamp(0.78rem, 1.16 * var(--unit), 1.55rem);
-  font-weight: 800;
-  line-height: 1.18;
+  font-weight: 650;
+  line-height: 1.3;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color var(--home-transition);
 }
 
 .share {
@@ -131,7 +122,7 @@
   border-radius: clamp(1.15rem, 2.05 * var(--unit), 2.85rem);
   background: radial-gradient(ellipse 55% 40% at 103% 112%, #bfe8db 35%, transparent 75%),
     linear-gradient(150deg, #fff, #f7fbf9 58%, #eff9f6);
-  box-shadow: 0 0.55rem 0.85rem #21594d16, 0 1.5rem 2.5rem #1d94731a;
+  box-shadow: 0 0.55rem 0.85rem #21594d16, 0 1rem 1.75rem #1d947314;
 }
 
 .panel::after {
@@ -265,9 +256,9 @@
 .sequence > .review:only-child { width: calc(100cqi - 2 * var(--review-gap)); }
 .carousel[data-static="false"] .sequence > .review:only-child { width: max(14rem, 56cqi); }
 
-.reviewMeta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.reviewMeta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--home-space-2); }
 .stars { display: flex; align-items: center; gap: 0.2em; color: #e96700; }
-.stars svg { width: clamp(0.85rem, 1.45 * var(--unit), 1.95rem); height: auto; }
+.stars svg { width: clamp(0.875rem, 1.1 * var(--unit), 1rem); height: auto; }
 
 .demo {
   padding: 0.25em 0.7em;
@@ -281,19 +272,19 @@
 
 .review h3 {
   margin-top: 0.4em;
-  font-size: clamp(1.06rem, 1.46 * var(--unit), 1.95rem);
-  font-weight: 800;
-  letter-spacing: -0.047em;
-  line-height: 1.13;
+  font-size: clamp(1rem, 1.35 * var(--unit), 1.3125rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.24;
 }
 
 .review blockquote {
   margin-top: 0.6em;
   color: #34413c;
   font-size: clamp(0.8rem, 1.08 * var(--unit), 1.44rem);
-  font-weight: 550;
-  letter-spacing: -0.021em;
-  line-height: 1.48;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: var(--home-body-leading);
   white-space: pre-line;
 }
 
@@ -302,7 +293,7 @@
   padding-top: 0.72em;
   color: #426359;
   font-size: clamp(0.69rem, 0.78 * var(--unit), 1.07rem);
-  font-weight: 650;
+  font-weight: 550;
   line-height: 1.25;
 }
 

@@ -24,24 +24,29 @@
 .headline {
   font-size: clamp(1.65rem, 7.9vw, 3.1rem);
   text-wrap: balance;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .description {
-  font-size: clamp(0.82rem, 1.75svh, 1.125rem);
-  line-height: 1.4;
+  font-size: clamp(0.8125rem, 1.65svh, 0.9375rem);
+  line-height: var(--home-body-leading);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: clamp(0.4rem, 1vw, 0.8rem);
+  gap: clamp(0.4rem, 0.8vw, var(--home-space-3));
 }
 
 .actions > a {
   min-height: 2.5rem;
   padding: 0.45rem clamp(0.65rem, 1.55vw, 1.45rem);
-  font-size: clamp(0.75rem, 1.85svh, 0.875rem);
+  font-size: var(--home-button-size);
+  font-weight: 600;
+  line-height: var(--home-card-leading);
 }
 
 .showcase {
@@ -56,7 +61,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.25rem 0.5rem;
+  gap: 0.25rem var(--home-space-2);
   padding-bottom: var(--showcase-gap);
 }
 
@@ -172,7 +177,7 @@
   }
 
   .headline {
-    font-size: clamp(1.9rem, min(4.8vw, 7.8svh), 3.65rem);
+    font-size: clamp(1.9rem, min(4.6vw, 7.5svh), 3.375rem);
   }
 
   .stage {

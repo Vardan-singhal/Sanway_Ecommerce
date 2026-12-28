@@ -230,7 +230,6 @@ export function BestSellersSection({ products }: { products: ProductWithRating[]
   return (
     <section className={styles.section} data-home-snap aria-labelledby="best-sellers-heading">
       <span className={styles.corner} aria-hidden="true" />
-      <span className={styles.corner} aria-hidden="true" />
       <div className={styles.content}>
         <h2 className={styles.heading} id="best-sellers-heading">
           <Link href="/shop?bestsellers=1">

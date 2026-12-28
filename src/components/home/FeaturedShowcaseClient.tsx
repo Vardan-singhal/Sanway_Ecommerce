@@ -120,7 +120,7 @@ export function FeaturedShowcaseClient({ products, categoryNames }: {
         <header className={styles.header}>
           <div>
             <p className={styles.eyebrow}>Just Launched</p>
-            <h2 id="new-arrivals-heading">New <em>Arrivals</em></h2>
+            <h2 id="new-arrivals-heading">New Arrivals</h2>
             <p className={styles.summary}>Discover the latest additions to our range — innovative, reliable, and designed for modern kitchens.</p>
           </div>
           <ul className={styles.highlights}>

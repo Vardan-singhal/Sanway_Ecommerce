@@ -5,6 +5,160 @@
 
 .page {
   --home-panel-height: calc(100svh - var(--home-header-height));
+  --home-product-wave-width: 43%;
+  --home-product-wave-line: clamp(3px, 0.46vw, 10px);
+  --home-product-wave-orange: #ff8000;
+  --home-product-wave-green: linear-gradient(90deg, #034631, #165b43 59%, #064b35);
+  --home-heading-size: clamp(1.375rem, min(6.2vw, 5.25svh, 2.6vw + 0.875rem), 2.5rem);
+  --home-heading-leading: 1.15;
+  --home-eyebrow-size: clamp(0.6875rem, 0.85vw, 0.8125rem);
+  --home-product-title-size: clamp(0.875rem, 1.15vw, 1.0625rem);
+  --home-button-size: 0.8125rem;
+  --home-eyebrow-tracking: 0.08em;
+  --home-heading-tracking: -0.02em;
+  --home-card-leading: 1.4;
+  --home-space-2: 0.5rem;
+  --home-space-3: 0.75rem;
+  --home-space-4: 1rem;
+  --home-space-6: 1.5rem;
+  --home-shadow-soft: 0 4px 16px rgb(6 78 59 / 10%);
+  --home-transition: 220ms ease;
+}
+
+@media (max-width: 900px), (max-width: 1150px) and (max-height: 700px) {
+  .page { --home-product-wave-width: 40%; }
+}
+
+@media (min-width: 901px) and (max-height: 649px) {
+  .page { --home-product-wave-width: 43%; }
+}
+
+@media (max-width: 900px) and (max-height: 590px) and (orientation: landscape) {
+  .page {
+    --home-product-wave-width: 27%;
+    --home-heading-size: clamp(1.125rem, 3vw, 1.5rem);
+    --home-eyebrow-size: 0.625rem;
+  }
+}
+
+:global(body):has(.page) {
+  --home-intro-size: clamp(0.8125rem, 1.1vw, 1rem);
+  --home-body-leading: 1.55;
+  --home-footer-type: clamp(0.8125rem, 0.96vw, 1.25rem);
+  --home-footer-legal-type: clamp(0.75rem, 0.93vw, 1.125rem);
+  --home-footer-transition: 220ms ease;
+  --home-footer-rule: 1px solid #dceee7b3;
+}
+
+@media (max-width: 900px) and (max-height: 590px) and (orientation: landscape) {
+  :global(body):has(.page) { --home-intro-size: 0.75rem; }
+}
+
+:global(body):has(.page :global(#clientele-wall)) {
+  --home-clientele-width: min(calc(100% - 128px), 1440px);
+  --home-clientele-footer-fill: #005440;
+}
+
+@media (max-width: 1199px) {
+  :global(body):has(.page :global(#clientele-wall)) {
+    --home-clientele-width: calc(100% - 64px);
+  }
+}
+
+@media (max-width: 767px) {
+  :global(body):has(.page :global(#clientele-wall)) {
+    --home-clientele-width: 100%;
+  }
+}
+
+.categorySeam {
+  --category-seam-depth: clamp(2.8rem, 8.4vw, 11rem);
+  position: relative;
+  z-index: 1;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.categorySeam > svg {
+  position: absolute;
+  inset: calc(var(--category-seam-depth) * -0.44) 0 auto;
+  width: 100%;
+  height: var(--category-seam-depth);
+}
+
+.arrivalsSeam {
+  --arrivals-wave-depth: clamp(1rem, min(6.4vw, var(--home-panel-height) * 0.105), 8rem);
+  position: relative;
+  z-index: 1;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.arrivalsSeam > svg {
+  position: absolute;
+  inset: calc(var(--arrivals-wave-depth) * -0.5) 0 auto;
+  width: 100%;
+  height: var(--arrivals-wave-depth);
+}
+
+.certificationsSeam {
+  --certifications-wave-depth: clamp(2rem, min(11vw, var(--home-panel-height) * 0.25), 12.5rem);
+  position: relative;
+  z-index: 1;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.certificationsSeam > svg {
+  position: absolute;
+  inset: calc(var(--certifications-wave-depth) * -0.38) auto auto 0;
+  width: min(46vw, 62rem);
+  height: var(--certifications-wave-depth);
+}
+
+.reviewsSeam {
+  --reviews-wave-depth: clamp(2.2rem, min(12vw, var(--home-panel-height) * 0.26), 13rem);
+  position: relative;
+  z-index: 1;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.reviewsSeam > svg {
+  position: absolute;
+  inset: calc(var(--reviews-wave-depth) * -0.42) 0 auto auto;
+  width: min(43vw, 60rem);
+  height: var(--reviews-wave-depth);
+}
+
+:global(body):has(.page) > :global(header) {
+  & :global(.announcement-group) {
+    font-size: 0.6875rem;
+  }
+
+  & :global(form[role="search"]) :is(input, button) {
+    font-size: 0.8125rem;
+  }
+
+  & :global(form[role="search"]) button {
+    font-weight: 600;
+  }
+
+  & :global(a[aria-label="Account"]) > svg,
+  & :global(a[href="/wishlist"]) > svg,
+  & :global(button[aria-label^="Shopping cart"]) > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  & :global(a[aria-label="Account"]),
+  & :global(a[href="/wishlist"]),
+  & :global(button[aria-label^="Shopping cart"]),
+  & :global(nav[aria-label="Primary navigation"]) > ul > li > :is(a, button),
+  & :global(button[aria-controls="header-all-categories"]) {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
 }
 
 @media (min-width: 1024px) {

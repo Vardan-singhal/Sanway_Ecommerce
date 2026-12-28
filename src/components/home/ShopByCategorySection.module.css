@@ -37,9 +37,11 @@
   padding: 0.31em 0.86em;
   border-radius: 2em;
   background: #e0e9a6;
-  font-size: clamp(0.75rem, 1.13 * var(--layout-unit), 1.55rem);
-  font-weight: 750;
-  line-height: 1;
+  font-size: var(--home-eyebrow-size);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--home-eyebrow-tracking);
+  text-transform: uppercase;
 }
 
 .eyebrow svg {
@@ -49,19 +51,20 @@
 
 .intro h2 {
   margin-top: 0.33em;
-  font-size: clamp(1.65rem, 2.54 * var(--layout-unit), 3.8rem);
+  font-size: var(--home-heading-size);
   font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.045em;
+  line-height: var(--home-heading-leading);
+  letter-spacing: var(--home-heading-tracking);
 }
 
 .intro p {
   max-width: 40ch;
   margin-top: 0.8em;
   color: #111f20;
-  font-size: clamp(0.8rem, 1.03 * var(--layout-unit), 1.49rem);
-  font-weight: 500;
-  line-height: 1.32;
+  font-size: var(--home-intro-size);
+  font-weight: 400;
+  line-height: var(--home-body-leading);
+  letter-spacing: normal;
 }
 
 .values {
@@ -72,13 +75,13 @@
   width: min(100%, 26rem);
   margin-top: 1.35em;
   font-size: clamp(0.65rem, 0.87 * var(--layout-unit), 1.18rem);
-  font-weight: 750;
+  font-weight: 650;
   line-height: 1.2;
 }
 
 .values li {
   display: flex;
-  gap: 0.47em;
+  gap: clamp(0.3rem, 0.42vw, var(--home-space-2));
   align-items: center;
 }
 
@@ -107,7 +110,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.78em;
+  gap: var(--home-space-2);
   min-height: 2.74em;
   margin-top: 1.4em;
   padding: 0.42em 1.6em;
@@ -115,8 +118,10 @@
   border-radius: 2em;
   background: linear-gradient(#ee7600, #bd4504);
   color: white;
-  font-size: clamp(0.8rem, 1.08 * var(--layout-unit), 1.56rem);
-  font-weight: 750;
+  font-size: var(--home-button-size);
+  font-weight: 600;
+  line-height: var(--home-card-leading);
+  letter-spacing: normal;
 }
 
 .aboutLink:hover {
@@ -287,8 +292,8 @@
 .closedCaption,
 .openCaption {
   position: absolute;
-  font-weight: bold;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   text-shadow: 0 1px 2px #012111;
   transition: opacity var(--card-motion);
 }
@@ -301,7 +306,7 @@
   gap: 0.2em;
   text-align: center;
   font-size: clamp(0.76rem, 1.26 * var(--layout-unit), 1.74rem);
-  line-height: 0.99;
+  line-height: 1.08;
 }
 
 .closedCaption h3 {
@@ -445,8 +450,9 @@
   display: block;
   color: var(--green);
   font-size: 1.88em;
-  font-weight: 800;
+  font-weight: 750;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .stats svg {
@@ -475,8 +481,6 @@
   }
 
   .intro h2 {
-    font-size: clamp(1.375rem, min(6.6vw, var(--panel-height) * 0.046), 3.1rem);
-    line-height: 1.06;
     white-space: normal;
   }
 
@@ -545,7 +549,6 @@
 
   .intro h2 {
     margin-top: 0.22em;
-    line-height: 1.02;
   }
 
   .intro p,
@@ -601,9 +604,6 @@
     padding-inline: 4% 2%;
   }
 
-  .intro h2 {
-    font-size: 1.2rem;
-  }
 
   .carousel {
     grid-area: carousel;

@@ -53,6 +53,68 @@ export function HomeBenefitsDivider() {
   );
 }
 
+export function HomeAboutTransition() {
+  return (
+    <div className={styles.transition} aria-hidden="true">
+      <svg viewBox="0 0 1000 150" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="sanway-about-divider-edge">
+            <stop stopColor="#f08a00" />
+            <stop offset=".63" stopColor="#ffa000" />
+            <stop offset=".78" stopColor="#8caa38" />
+            <stop offset="1" stopColor="#a2ba5a" />
+          </linearGradient>
+          <linearGradient id="sanway-about-divider-fade" x2="0" y2="1">
+            <stop offset=".64" stopColor="white" />
+            <stop offset="1" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+          <mask id="sanway-about-divider-mask">
+            <rect width="1000" height="150" fill="url(#sanway-about-divider-fade)" />
+          </mask>
+          <filter id="sanway-about-divider-foliage" colorInterpolationFilters="sRGB">
+            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 4 -1 0 .14" />
+          </filter>
+          <linearGradient id="sanway-about-divider-reflection" x2="0" y2="1">
+            <stop stopColor="white" stopOpacity=".6" />
+            <stop offset="1" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+          <mask id="sanway-about-divider-reflection-mask" maskUnits="userSpaceOnUse" x="732" y="66" width="268" height="65">
+            <rect x="732" y="66" width="268" height="65" fill="url(#sanway-about-divider-reflection)" />
+          </mask>
+        </defs>
+        <g mask="url(#sanway-about-divider-mask)">
+          <path fill="#0b5631" d="M0 78C89 59 188 64 279 61L291 150H0Z" />
+          <path fill="#9ab769" stroke="#f7eacb" strokeWidth="1.65" d="M-2 118C68 81 168 68 279 61L298 150H-2Z" />
+          <path
+            fill="#fbe7d3"
+            stroke="#fff0db"
+            strokeWidth="6"
+            d="M-8 151C76 91 186 61 304 61c91 0 169 22 263 22 79 0 136-18 197-18 82 0 152 1 244 1V155H-8Z"
+          />
+          <path
+            fill="none"
+            stroke="url(#sanway-about-divider-edge)"
+            strokeWidth="2.6"
+            d="M-8 151C76 91 186 61 304 61c91 0 169 22 263 22 79 0 136-18 197-18 82 0 152 1 244 1"
+          />
+        </g>
+        <svg id="sanway-about-divider-leaves" x="732" y="1" width="268" height="65" viewBox="1405 0 517 158" preserveAspectRatio="none">
+          <image
+            href="/images/sanway/categories/about-background.webp"
+            width="1922"
+            height="818"
+            transform="translate(0 158) scale(1 -1)"
+            filter="url(#sanway-about-divider-foliage)"
+          />
+        </svg>
+        <g mask="url(#sanway-about-divider-reflection-mask)">
+          <use href="#sanway-about-divider-leaves" transform="translate(0 132) scale(1 -1)" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export function HomeAboutSection() {
   return (
     <section aria-labelledby="home-about-heading" className={styles.about} data-home-snap>

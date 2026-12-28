@@ -83,9 +83,16 @@ export function Footer() {
             <stop offset=".45" stopColor="#199672" />
             <stop offset="1" stopColor="#005440" />
           </linearGradient>
+          <linearGradient id="sanway-footer-join-light">
+            <stop offset=".42" stopColor="#b4f2d7" stopOpacity="0" />
+            <stop offset=".58" stopColor="#c9f6e2" stopOpacity=".72" />
+            <stop offset=".88" stopColor="#c9f6e2" stopOpacity=".78" />
+            <stop offset="1" stopColor="#b4f2d7" stopOpacity="0" />
+          </linearGradient>
         </defs>
         <path fill="url(#sanway-footer-top)" d="M0 56C238-33 430 86 813 63c204-12 355-68 579-63-230 11-404 91-651 90C442 89 204 48 0 119Z" />
         <path fill="#033b2e" d="M0 116C178-21 504 102 828 72c271-25 461-82 750-68 235 11 430 34 594 55v61H0Z" />
+        <path className={styles.joinHighlight} d="M0 116C178-21 504 102 828 72c271-25 461-82 750-68 235 11 430 34 594 55" fill="none" stroke="url(#sanway-footer-join-light)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
       </svg>
 
       <div className={styles.body}>
@@ -156,11 +163,11 @@ export function Footer() {
           <path fill="url(#sanway-footer-bottom)" d="M0 35C310 146 609 25 954 55c322 28 482 36 702 12C1856 46 2016 0 2172 0v94H0Z" />
         </svg>
         <div className={styles.legalInner}>
-          <p><span>© {new Date().getFullYear()} Sanway. All rights reserved.</span></p>
+          <p><span>© 2027 Sanway. All rights reserved.</span></p>
           <nav aria-label="Footer policies" className={styles.policies}>
             <Link href="/privacy-policy">Privacy Policy</Link>
-            <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
-            <Link href="/shipping-delivery">Shipping &amp; Delivery</Link>
+            <Link href="/terms-and-conditions">Terms and Conditions</Link>
+            <Link href="/shipping-delivery">Shipping and Delivery</Link>
           </nav>
           <p className={styles.credit}>
             <span>Designed and Developed by</span>{" "}

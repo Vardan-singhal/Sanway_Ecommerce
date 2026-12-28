@@ -44,11 +44,10 @@ export function ClienteleAnimation({ entries, illustrative }: { entries: Cliente
   return (
     <div className={styles.wall} ref={wall} data-visible={visible} data-static={staticView}>
       <div className={styles.wallHeader}>
-        {illustrative && <p id="clientele-demo-notice">Illustrative demo clientele · fictional companies</p>}
+        {illustrative && <p id="clientele-demo-notice" className="sr-only">Illustrative demo clientele · fictional companies</p>}
         {entries.length >= 3 && (
-          <button className={styles.motionControl} type="button" aria-controls="clientele-wall" onClick={toggleReading}>
+          <button className={styles.motionControl} type="button" aria-label={reading ? "Resume motion" : "Pause motion"} aria-controls="clientele-wall" onClick={toggleReading}>
             {reading ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
-            {reading ? "Resume motion" : "Pause motion"}
           </button>
         )}
       </div>

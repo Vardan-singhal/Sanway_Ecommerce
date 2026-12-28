@@ -11,7 +11,7 @@
 .footer a,
 .footer a:visited {
   color: inherit;
-  transition: color 180ms ease;
+  transition: color var(--home-footer-transition, 180ms ease);
 }
 
 .footer a:hover,
@@ -38,6 +38,32 @@
   height: calc(var(--footer-wave-height) + 1px);
 }
 
+:global(body):has(:global(#clientele-wall)) .footer::before {
+  position: absolute;
+  inset: -1px auto auto 50%;
+  width: calc(var(--home-clientele-width) / 2);
+  height: var(--footer-wave-height);
+  background: var(--home-clientele-footer-fill);
+  pointer-events: none;
+  content: "";
+}
+
+.joinHighlight {
+  display: none;
+}
+
+:global(body):has(:global(#clientele-wall)) .joinHighlight {
+  display: inline;
+  filter: drop-shadow(0 0 4px #a7f3d878);
+}
+
+@media (max-width: 767px) {
+  :global(body):has(:global(#clientele-wall)) .footer::before {
+    left: 0;
+    width: var(--home-clientele-width);
+  }
+}
+
 .body {
   background:
     radial-gradient(ellipse at 78% 72%, #07624740, transparent 65%),
@@ -51,7 +77,7 @@
   grid-template-columns: 28.5% 17.2% 18% 18% 18.3%;
   margin-inline: var(--footer-gutter);
   padding-bottom: clamp(24px, 3.35vw, 74px);
-  font-size: clamp(13px, 1.045vw, 23px);
+  font-size: var(--home-footer-type, clamp(13px, 1.045vw, 23px));
   line-height: 1.42;
 }
 
@@ -79,8 +105,10 @@
 
 .about {
   margin-top: clamp(16px, 1.35vw, 30px);
-  font-size: max(13px, 0.92em);
-  line-height: 1.53;
+  font-size: var(--home-intro-size, max(13px, 0.92em));
+  font-weight: 400;
+  line-height: var(--home-body-leading, 1.6);
+  letter-spacing: normal;
 }
 
 .socials {
@@ -102,7 +130,7 @@
   border: 2px solid #a5cbbb;
   border-radius: 999px;
   font-size: 0.91em;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -157,7 +185,7 @@
   margin: 0.5em 0 1em -0.2em;
   padding-bottom: 0.73em;
   font-size: 1.16em;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.15;
   text-transform: uppercase;
 }
@@ -197,6 +225,7 @@
   justify-content: space-between;
   gap: 0.35em;
   min-height: 24px;
+  line-height: 1.5;
 }
 
 .linkList svg {
@@ -213,7 +242,8 @@
 .contact li {
   display: flex;
   align-items: flex-start;
-  gap: 1em;
+  gap: clamp(0.5rem, 0.8vw, 1em);
+  line-height: 1.5;
 }
 
 .contact svg {
@@ -245,9 +275,9 @@
   align-items: center;
   margin-inline: var(--footer-gutter);
   padding: clamp(15px, 1.25vw, 28px) 0 clamp(25px, 2.7vw, 60px);
-  border-top: 2px solid #dceee7;
-  font-size: clamp(12px, 1.065vw, 23px);
-  line-height: 1.35;
+  border-top: var(--home-footer-rule, 2px solid #dceee7);
+  font-size: var(--home-footer-legal-type, clamp(12px, 1.065vw, 23px));
+  line-height: 1.5;
 }
 
 .policies {
@@ -265,12 +295,18 @@
 }
 
 .credit a {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .credit {
   padding-left: 12px;
   text-align: right;
+}
+
+@media (min-width: 1101px) {
+  .credit {
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 1100px) {
