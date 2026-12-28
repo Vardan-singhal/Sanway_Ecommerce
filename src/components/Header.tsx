@@ -267,7 +267,7 @@ export function Header() {
       <div className="announcement-bar overflow-hidden border-b border-sanway-emerald-light/20 bg-sanway-dark text-white" role="region" aria-label="SANWAY announcements">
         <div className="announcement-track flex w-max flex-nowrap" style={{ display: "flex", width: "max-content", flexWrap: "nowrap" }}>
           {[0, 1].map((copy) => (
-            <div key={copy} className="announcement-group flex shrink-0 items-center whitespace-nowrap text-[11px] sm:text-xs" style={{ display: "flex", flexShrink: 0, alignItems: "center", gap: "3rem", padding: "0.25rem 1.5rem", minWidth: "100vw" }} aria-hidden={copy === 1 ? true : undefined}>
+            <div key={copy} className="announcement-group flex shrink-0 items-center whitespace-nowrap text-[11px] sm:text-xs" style={{ display: "flex", flexShrink: 0, alignItems: "center", gap: "3rem", padding: "0.125rem 1.5rem", minWidth: "100vw" }} aria-hidden={copy === 1 ? true : undefined}>
               <span className="inline-flex items-center gap-2 font-medium text-sanway-pearl">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-sanway-tangerine" />
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-sanway-pearl" />
@@ -290,8 +290,8 @@ export function Header() {
         </div>
       </div>
 
-      <div className="w-full bg-white shadow-sm">
-        <div className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 px-3 py-2 sm:px-6 lg:min-h-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.9fr)_auto] lg:gap-x-[clamp(1rem,2.75vw,2.75rem)] lg:px-8 xl:pr-6">
+      <div className="w-full bg-linear-to-r from-white to-sanway-soft shadow-sm">
+        <div className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-3 py-1 sm:px-6 lg:min-h-13 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.9fr)_auto] lg:gap-x-[clamp(1rem,2.75vw,2.75rem)] lg:px-8 xl:pr-6">
           <Link href="/" onClick={closePanel} className="w-fit">
             <Image
               src="/images/sanway/logo.png"
@@ -303,7 +303,7 @@ export function Header() {
           </Link>
 
           <div className="relative z-20 col-span-2 row-start-2 min-w-0 lg:col-span-1 lg:row-auto" data-header-panel>
-            <form role="search" onSubmit={handleSearchSubmit} className="relative flex h-10 items-stretch rounded-full bg-[#fafafa] ring-1 ring-inset ring-[#064d37] focus-within:ring-2">
+            <form role="search" onSubmit={handleSearchSubmit} className="relative flex h-9 items-stretch rounded-full bg-[#fafafa] ring-1 ring-inset ring-[#064d37] focus-within:ring-2">
               <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#064d37] lg:left-6 lg:h-[23px] lg:w-[23px]" />
               <input
                 type="search"
@@ -409,7 +409,7 @@ export function Header() {
                 openCart();
               }}
               aria-label={"Shopping cart, " + (hydrated ? cartCount : 0) + " items"}
-              className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-[#005338] px-2.5 text-sm font-bold text-white transition-colors hover:bg-sanway-deep sm:px-3 xl:h-10 xl:min-w-[130px] xl:justify-center"
+              className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-[#005338] px-2.5 text-sm font-bold text-white transition-colors hover:bg-sanway-deep sm:px-3 xl:min-w-[130px] xl:justify-center"
             >
               <ShoppingCart aria-hidden="true" className="h-5 w-5 xl:h-6 xl:w-6" strokeWidth={1.8} />
               <span className="hidden sm:inline">Cart</span>
@@ -420,7 +420,7 @@ export function Header() {
           </div>
         </div>
 
-        <nav aria-label="Primary navigation" className="relative flex min-h-11 items-center justify-between gap-2 bg-[#005338] px-3 text-white sm:px-6 lg:justify-start lg:gap-0 lg:px-8">
+        <nav aria-label="Primary navigation" className="relative flex min-h-9.5 items-center justify-between gap-2 bg-[#005338] px-3 text-white sm:px-6 lg:justify-start lg:gap-0 lg:px-8">
           <div className="relative shrink-0" data-header-panel>
             <button
               type="button"
@@ -428,7 +428,7 @@ export function Header() {
               aria-controls="header-all-categories"
               aria-expanded={panel === "all-categories"}
               onClick={() => togglePanel("all-categories")}
-              className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-full bg-white/15 px-4 text-sm font-bold text-white transition-colors hover:bg-white/25 lg:min-w-[180px] lg:gap-3 xl:min-w-[240px] xl:gap-4 xl:text-base"
+              className="inline-flex h-8 cursor-pointer items-center justify-center gap-2 rounded-full bg-white/15 px-4 text-sm font-bold text-white transition-colors hover:bg-white/25 lg:min-w-[180px] lg:gap-3 xl:min-w-[240px] xl:gap-4 xl:text-base"
             >
               <Menu aria-hidden="true" className="h-5 w-5 lg:h-6 lg:w-6" />
               All Categories
@@ -448,8 +448,8 @@ export function Header() {
                 (dropdown === "categories" && pathname.startsWith("/category/")) ||
                 (dropdown === "products" && pathname.startsWith("/product/"));
 
-              const linkStyle = "relative inline-flex h-11 items-center gap-1.5 whitespace-nowrap text-sm font-bold transition-colors hover:text-[#ff8a36] xl:text-base " +
-                (active ? "text-[#ff8a36] after:absolute after:inset-x-[-7px] after:bottom-1.5 after:h-[3px] after:rounded-full after:bg-[#ff750b]" : "text-white");
+              const linkStyle = "relative inline-flex h-9.5 items-center gap-1.5 whitespace-nowrap text-sm font-bold transition-colors hover:text-[#ff8a36] xl:text-base " +
+                (active ? "text-[#ff8a36] after:absolute after:inset-x-[-7px] after:bottom-1 after:h-[3px] after:rounded-full after:bg-[#ff750b]" : "text-white");
 
               return (
                 <li key={link.href} className={dropdown === "products" ? "relative" : undefined} data-header-panel={dropdown ? true : undefined}>
@@ -492,7 +492,7 @@ export function Header() {
             aria-label="Open navigation menu"
             aria-expanded={mobileMenuOpen}
             onClick={() => setPanel("mobile")}
-            className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-3 text-sm font-bold text-white hover:bg-white/15 lg:hidden"
+            className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-full px-3 text-sm font-bold text-white hover:bg-white/15 lg:hidden"
           >
             <Menu aria-hidden="true" className="h-5 w-5" />
             Menu

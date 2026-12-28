@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Manrope } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
 import { Header } from "@/components/Header";
@@ -8,11 +9,11 @@ import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { QuickViewModal } from "@/components/QuickViewModal";
 import { ScrollProgressBar, BackToTopButton } from "@/components/MotionPrimitives";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { SANWAY_BRAND } from "@/data/brand";
 
-const sansFont = Plus_Jakarta_Sans({
+const sansFont = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-sanway",
   display: "swap",
 });
@@ -76,12 +77,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <html lang="en" className={sansFont.variable}>
+    <html lang="en" className={sansFont.variable} data-scroll-behavior="smooth">
       <body className="min-h-screen flex flex-col bg-sanway-pearl text-sanway-ink antialiased selection:bg-sanway-tangerine-soft selection:text-sanway-tangerine-hover">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        <SmoothScroll />
         <ScrollProgressBar />
         <StoreProvider>
           <Header />

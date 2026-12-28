@@ -121,6 +121,23 @@ export default function ManufacturingPage() {
         ))}
       </section>
 
+      <section id="catalogue" aria-labelledby="catalogue-heading" className="bg-sanway-dark py-12 text-sanway-pearl sm:py-16">
+        <RevealUp className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
+          <div>
+            <h2 id="catalogue-heading" className="font-display text-3xl font-semibold sm:text-4xl">
+              Find your next kitchen essential
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-sanway-pearl/85 sm:text-base">
+              Compare models, features, and specifications in the SANWAY appliance catalogue.
+            </p>
+          </div>
+          <a href={SANWAY_BRAND.contact.catalogueUrl} className="inline-flex items-center gap-3 rounded-xl bg-sanway-tangerine px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-sanway-tangerine-hover">
+            View the catalogue
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </a>
+        </RevealUp>
+      </section>
+
       {/* Product Design & Quality Control */}
       <section className="border-t border-sanway-border bg-sanway-pearl py-18 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

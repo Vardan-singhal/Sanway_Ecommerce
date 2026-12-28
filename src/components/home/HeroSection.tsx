@@ -83,7 +83,7 @@ export function HeroSection() {
       ref={sectionRef}
       data-home-snap
       aria-labelledby="home-hero-heading"
-      className={`${styles.section} relative overflow-hidden border-b border-sanway-emerald-light/30 bg-gradient-to-br from-sanway-deep via-sanway-dark to-sanway-emerald`}
+      className={`${styles.section} relative overflow-hidden border-b border-sanway-emerald-light/30`}
     >
       {/* Ambient Emerald + Tangerine Studio Glows on Clean White */}
       <div

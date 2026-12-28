@@ -1,5 +1,5 @@
 :global(html):has(.page) {
-  --home-header-height: var(--site-header-height, 10.875rem);
+  --home-header-height: var(--site-header-height, 9.34375rem);
   scroll-padding-top: var(--home-header-height);
 }
 
@@ -9,12 +9,12 @@
 
 @media (min-width: 1024px) {
   :global(html):has(.page) {
-    --home-header-height: var(--site-header-height, 8.6875rem);
+    --home-header-height: var(--site-header-height, 7.3125rem);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(html):has(.page) {
+  :global(html:not(.lenis)):has(.page) {
     scroll-snap-type: y proximity;
   }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Lenis from "lenis";
 import {
   motion,
   useInView,
@@ -268,7 +269,9 @@ export function BackToTopButton() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const smoothScroll = Lenis.get(document.documentElement);
+    if (smoothScroll) smoothScroll.scrollTo(0);
+    else window.scrollTo({ top: 0 });
   };
 
   return (

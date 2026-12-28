@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { ArrowRight, CheckCircle2, Mail } from "lucide-react";
-import { RevealScale } from "@/components/MotionPrimitives";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function NewsletterSection() {
   const [email, setEmail] = useState("");
@@ -39,7 +39,7 @@ export function NewsletterSection() {
   return (
     <section aria-labelledby="newsletter-heading" className="border-t border-sanway-border bg-sanway-pearl py-18 sm:py-22">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealScale>
+        <ScrollReveal from="scale">
           <div className="relative overflow-hidden rounded-3xl border border-sanway-emerald bg-gradient-to-br from-sanway-dark via-sanway-emerald to-sanway-dark px-6 py-12 text-white shadow-2xl sm:px-12 lg:py-16">
             {/* Subtle Tangerine radial accent */}
             <div
@@ -97,7 +97,7 @@ export function NewsletterSection() {
               </div>
             </div>
           </div>
-        </RevealScale>
+        </ScrollReveal>
       </div>
     </section>
   );

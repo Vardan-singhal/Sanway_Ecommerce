@@ -2,6 +2,9 @@
   display: grid;
   min-block-size: var(--home-panel-height);
   align-items: center;
+  background:
+    radial-gradient(ellipse at 85% 15%, #12715880, transparent 62%),
+    linear-gradient(125deg, var(--sanway-deep), var(--sanway-dark) 56%, var(--sanway-emerald));
 }
 
 .layout {

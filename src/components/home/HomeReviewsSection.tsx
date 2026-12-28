@@ -1,14 +1,110 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { MessageSquarePlus, Star, CheckCircle2 } from "lucide-react";
+import { ArrowRight, MessageSquarePlus, Star, CheckCircle2, Pause, Play, X } from "lucide-react";
 import type { ReviewRecord } from "@/db/schema";
-import { RevealUp, StaggerContainer, StaggerItem } from "@/components/MotionPrimitives";
+import styles from "./HomeReviewsSection.module.css";
+
+const DEMO_REVIEWS = [
+  {
+    id: "demo-mixer", title: "A reliable mixer for everyday cooking", rating: 5,
+    comment: "The three jars make it easy to switch between grinding spices and making chutney. The controls are simple, and the jars are easy to clean afterwards.",
+    authorName: "Sample reviewer", authorLocation: null, productSlug: "mixer-grinder",
+  },
+  {
+    id: "demo-kettle", title: "Convenient for the morning tea routine", rating: 4,
+    comment: "The kettle comes in handy for tea and quick breakfasts. I like the wide opening for filling and the comfortable handle for pouring.",
+    authorName: "Sample reviewer", authorLocation: null, productSlug: "hot-mix-kettle",
+  },
+  {
+    id: "demo-blender", title: "Handy for soups and quick blending", rating: 5,
+    comment: "I can blend soup directly in the pot, which saves time and keeps cleanup simple. The grip feels steady when working with smaller batches.",
+    authorName: "Sample reviewer", authorLocation: null, productSlug: "hand-blender",
+  },
+];
 
 interface ProductOption {
   slug: string;
   name: string;
+}
+
+function ReviewCards({ entries, productNames, demo }: {
+  entries: (ReviewRecord | (typeof DEMO_REVIEWS)[number])[];
+  productNames: Map<string, string>;
+  demo: boolean;
+}) {
+  const viewport = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const looping = entries.length > 1;
+
+  useEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  function renderCards(duplicate: boolean) {
+    return (
+      <ul className={styles.sequence} aria-hidden={duplicate || undefined} data-duplicate={duplicate || undefined}>
+        {entries.map(review => {
+          const productName = productNames.get(review.productSlug);
+          return (
+            <li key={review.id} className={styles.review}>
+              <div className={styles.reviewMeta}>
+                <span className={styles.stars} role="img" aria-label={`${review.rating} out of 5 stars`}>
+                  {[1, 2, 3, 4, 5].map(star => (
+                    <Star key={star} aria-hidden="true" fill={star <= review.rating ? "currentColor" : "none"} />
+                  ))}
+                </span>
+                {demo && <span className={styles.demo}>Demo review</span>}
+              </div>
+              <h3>{review.title}</h3>
+              <blockquote>&ldquo;{review.comment}&rdquo;</blockquote>
+              <p className={styles.byline}>
+                {review.authorName}
+                {review.authorLocation && <> &middot; {review.authorLocation}</>}
+                {review.productSlug && <> &middot; {productName ? (
+                  <Link tabIndex={duplicate ? -1 : undefined} href={`/product/${review.productSlug}`}>
+                    {productName}
+                  </Link>
+                ) : review.productSlug}</>}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
+
+  return (
+    <div className={styles.carousel} data-static={paused || !looping} data-visible={visible}>
+      {looping && (
+        <button
+          type="button"
+          className={styles.motionControl}
+          aria-controls="customer-review-cards"
+          onClick={() => {
+            if (paused && viewport.current) viewport.current.scrollLeft = 0;
+            setPaused(!paused);
+          }}
+        >
+          {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+          {paused ? "Resume reviews" : "Pause reviews"}
+        </button>
+      )}
+      <div className={styles.viewport} ref={viewport} id="customer-review-cards" role="region" aria-label="Customer review cards" tabIndex={0}>
+        <div className={styles.track} style={{ animationDuration: `${entries.length * 12}s` }}>
+          {renderCards(false)}
+          {looping && renderCards(true)}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export function HomeReviewsSection({
@@ -19,7 +115,7 @@ export function HomeReviewsSection({
   productOptions: ProductOption[];
 }) {
   const [reviews, setReviews] = useState<ReviewRecord[]>(initialReviews);
-  const [showForm, setShowForm] = useState(false);
+  const reviewDialog = useRef<HTMLDialogElement>(null);
   const [productSlug, setProductSlug] = useState(
     productOptions[0]?.slug || "mixer-grinder"
   );
@@ -64,7 +160,7 @@ export function HomeReviewsSection({
         setTitle("");
         setComment("");
         setRating(5);
-        setShowForm(false);
+        reviewDialog.current?.close();
       }
     } catch {
       setErrorMessage("Network error while submitting review.");
@@ -73,59 +169,54 @@ export function HomeReviewsSection({
     }
   };
 
-  return (
-    <section aria-labelledby="testimonials-heading" className="border-t border-sanway-border bg-sanway-pearl py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealUp>
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-sanway-tangerine">
-                <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
-                Customer & Partner Feedback
-              </span>
-              <h2 id="testimonials-heading" className="mt-2 font-display text-3xl font-semibold text-sanway-dark sm:text-4xl lg:text-5xl">
-                Customer Reviews
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm text-sanway-muted sm:text-base">
-                Experiences shared by SANWAY appliance owners and business partners.
-              </p>
-            </div>
+  const usingDemo = reviews.length === 0;
 
-            <button
-              type="button"
-              onClick={() => setShowForm((s) => !s)}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-sanway-emerald bg-sanway-pearl px-5 py-3 text-sm font-semibold text-sanway-emerald transition-all hover:bg-sanway-emerald hover:text-white cursor-pointer"
-            >
-              <MessageSquarePlus className="h-4 w-4" />
-              <span>{showForm ? "Close Review Form" : "Share Your Experience"}</span>
-            </button>
+  return (
+    <section aria-labelledby="testimonials-heading" className={styles.section} data-home-snap>
+      <div className={styles.content}>
+        <header className={styles.header}>
+          <div>
+            <p className={styles.eyebrow}>Customer &amp; Partner Feedback</p>
+            <h2 id="testimonials-heading">Customer <span>Reviews</span></h2>
+            <p className={styles.summary}>Experiences shared by SANWAY appliance owners and business partners.</p>
           </div>
-        </RevealUp>
+          <button type="button" className={styles.share} aria-haspopup="dialog" onClick={() => reviewDialog.current?.showModal()}>
+            <MessageSquarePlus aria-hidden="true" />
+            Share Your Experience
+            <ArrowRight aria-hidden="true" />
+          </button>
+        </header>
 
         {statusMessage && (
-          <div className="mt-6 flex items-center gap-2 rounded-xl border border-sanway-emerald bg-sanway-pearl px-4 py-3 text-sm font-medium text-sanway-dark">
+          <div role="status" className="flex items-center gap-2 rounded-xl border border-sanway-emerald bg-sanway-pearl px-4 py-3 text-sm font-medium text-sanway-dark">
             <CheckCircle2 className="h-4 w-4 text-sanway-emerald" />
             <span>{statusMessage}</span>
           </div>
         )}
 
-        {showForm && (
+        <dialog ref={reviewDialog} className={styles.dialog} aria-labelledby="review-form-heading">
           <form
             onSubmit={handleSubmit}
-            className="mt-8 rounded-3xl border border-sanway-border bg-sanway-pearl p-6 sm:p-8 shadow-sm"
+            className="p-5 sm:p-8"
           >
-            <h3 className="font-display text-2xl font-semibold text-sanway-dark">
-              Submit a SANWAY Product Review
-            </h3>
+            <div className="flex items-center justify-between gap-3">
+              <h3 id="review-form-heading" className="font-display text-xl font-bold text-sanway-dark sm:text-2xl">
+                Submit a SANWAY Product Review
+              </h3>
+              <button type="button" className={styles.close} aria-label="Close review form" onClick={() => reviewDialog.current?.close()}>
+                <X aria-hidden="true" />
+              </button>
+            </div>
             {errorMessage && (
-              <p className="mt-2 text-sm font-medium text-red-700">{errorMessage}</p>
+              <p role="alert" className="mt-2 text-sm font-medium text-red-700">{errorMessage}</p>
             )}
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-sanway-ink">
+                <label htmlFor="review-product" className="block text-xs font-semibold text-sanway-ink">
                   Appliance Model *
                 </label>
                 <select
+                  id="review-product"
                   value={productSlug}
                   onChange={(e) => setProductSlug(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-sanway-border bg-white px-3.5 py-2.5 text-sm text-sanway-ink focus:border-sanway-emerald focus:outline-none"
@@ -138,10 +229,11 @@ export function HomeReviewsSection({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-sanway-ink">
+                <label htmlFor="review-name" className="block text-xs font-semibold text-sanway-ink">
                   Your Name *
                 </label>
                 <input
+                  id="review-name"
                   type="text"
                   required
                   value={authorName}
@@ -151,10 +243,11 @@ export function HomeReviewsSection({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-sanway-ink">
+                <label htmlFor="review-location" className="block text-xs font-semibold text-sanway-ink">
                   City / State
                 </label>
                 <input
+                  id="review-location"
                   type="text"
                   value={authorLocation}
                   onChange={(e) => setAuthorLocation(e.target.value)}
@@ -173,6 +266,7 @@ export function HomeReviewsSection({
                       type="button"
                       onClick={() => setRating(star)}
                       aria-label={`Rate ${star} stars`}
+                      aria-pressed={star === rating}
                       className="p-0.5 cursor-pointer"
                     >
                       <Star
@@ -190,10 +284,11 @@ export function HomeReviewsSection({
 
             <div className="mt-4 grid grid-cols-1 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-sanway-ink">
+                <label htmlFor="review-title" className="block text-xs font-semibold text-sanway-ink">
                   Review Headline *
                 </label>
                 <input
+                  id="review-title"
                   type="text"
                   required
                   value={title}
@@ -203,10 +298,11 @@ export function HomeReviewsSection({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-sanway-ink">
+                <label htmlFor="review-comment" className="block text-xs font-semibold text-sanway-ink">
                   Detailed Feedback *
                 </label>
                 <textarea
+                  id="review-comment"
                   required
                   rows={3}
                   value={comment}
@@ -227,80 +323,14 @@ export function HomeReviewsSection({
               </button>
             </div>
           </form>
-        )}
+        </dialog>
 
-        {reviews.length === 0 ? (
-          <RevealUp delay={0.08}>
-            <div className="mt-10 grid grid-cols-1 gap-6 rounded-3xl border border-dashed border-sanway-border bg-gradient-to-r from-sanway-pearl/80 via-white to-sanway-tangerine-soft/70 p-8 sm:p-10 md:grid-cols-3">
-              <div className="md:col-span-2">
-                <div className="flex items-center gap-1 text-sanway-tangerine">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <Star key={n} className="h-4 w-4 fill-current" />
-                  ))}
-                </div>
-                <h3 className="mt-3 font-display text-2xl font-semibold text-sanway-dark sm:text-3xl">
-                  No Storefront Reviews Published Yet
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-sanway-muted">
-                  As SANWAY transitions to direct-to-consumer e-commerce alongside our long-standing OEM partnerships, verified customer reviews submitted here and on individual appliance pages will appear in this section.
-                </p>
-              </div>
-              <div className="flex items-center md:justify-end">
-                <button
-                  type="button"
-                  onClick={() => setShowForm(true)}
-                  className="rounded-xl bg-sanway-tangerine px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-sanway-tangerine-hover cursor-pointer"
-                >
-                  Write the First Review
-                </button>
-              </div>
-            </div>
-          </RevealUp>
-        ) : (
-          <StaggerContainer className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {reviews.map((rev) => (
-              <StaggerItem key={rev.id}>
-                <article className="flex h-full flex-col justify-between rounded-2xl border border-sanway-border bg-sanway-pearl/50 p-6 transition-all hover:border-sanway-emerald hover:bg-white hover:shadow-md">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-0.5">
-                        {[1, 2, 3, 4, 5].map((s) => (
-                          <Star
-                            key={s}
-                            className={`h-4 w-4 ${
-                              s <= rev.rating
-                                ? "fill-sanway-tangerine text-sanway-tangerine"
-                                : "text-sanway-pearl"
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <Link
-                        href={`/product/${rev.productSlug}`}
-                        className="text-xs font-semibold text-sanway-emerald hover:text-sanway-tangerine"
-                      >
-                        {productNameMap.get(rev.productSlug) || rev.productSlug}
-                      </Link>
-                    </div>
-                    <h3 className="mt-3 font-sans text-base font-semibold text-sanway-ink">
-                      {rev.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-sanway-muted">
-                      &ldquo;{rev.comment}&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="mt-5 border-t border-sanway-border pt-3 text-xs">
-                    <p className="font-semibold text-sanway-dark">{rev.authorName}</p>
-                    {rev.authorLocation && (
-                      <p className="text-sanway-muted">{rev.authorLocation}</p>
-                    )}
-                  </div>
-                </article>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        )}
+        <div className={styles.panel}>
+          <div className={styles.art} aria-hidden="true">
+            <Image src="/images/sanway/customer-reviews.webp" alt="" fill sizes="(max-width: 600px) 70vw, 23vw" />
+          </div>
+          <ReviewCards entries={usingDemo ? DEMO_REVIEWS : reviews} productNames={productNameMap} demo={usingDemo} />
+        </div>
       </div>
     </section>
   );

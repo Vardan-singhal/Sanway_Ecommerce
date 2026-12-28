@@ -1,272 +1,171 @@
-import React from "react";
+﻿import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone, ExternalLink, ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronRight,
+  ExternalLink,
+  Factory,
+  Headset,
+  Mail,
+  MapPin,
+  Phone,
+  ShoppingCart,
+  type LucideIcon,
+} from "lucide-react";
 import { SANWAY_BRAND } from "@/data/brand";
-import { RevealUp } from "@/components/MotionPrimitives";
+import styles from "./Footer.module.css";
+
+type FooterLink = {
+  label: string;
+  href: string;
+  icon?: LucideIcon;
+  external?: boolean;
+};
+
+const links: { title: string; icon: LucideIcon; items: FooterLink[] }[] = [
+  {
+    title: "Shop Categories",
+    icon: ShoppingCart,
+    items: [
+      { label: "Shop All Appliances", href: "/shop" },
+      { label: "Mixer Grinders", href: "/category/mixer-grinder" },
+      { label: "Juice Mixers", href: "/category/juice-mixer" },
+      { label: "Hand Blenders", href: "/category/hand-blender" },
+      { label: "Electric Kettles", href: "/category/electric-kettle" },
+      { label: "Immersion Rods", href: "/category/immersion-rod" },
+    ],
+  },
+  {
+    title: "Company & OEM",
+    icon: Factory,
+    items: [
+      { label: "About SANWAY", href: "/about" },
+      { label: "Manufacturing", href: "/manufacturing" },
+      { label: "Distributor & OEM", href: "/distributor-enquiry", icon: ArrowUpRight },
+      { label: "E-Catalogue PDF", href: SANWAY_BRAND.contact.catalogueUrl, icon: ExternalLink, external: true },
+      { label: "FAQ", href: "/faq" },
+      { label: "Contact Us", href: "/contact" },
+    ],
+  },
+  {
+    title: "Customer Care",
+    icon: Headset,
+    items: [
+      { label: "My Account", href: "/account" },
+      { label: "Track Order", href: "/track-order" },
+      { label: "Shipping Policy", href: "/shipping-delivery" },
+      { label: "Return & Refund Policy", href: "/returns-refunds" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Terms & Conditions", href: "/terms-and-conditions" },
+    ],
+  },
+];
+
+function ColumnHeading({ title, icon: Icon }: { title: string; icon: LucideIcon }) {
+  return (
+    <>
+      <div className={styles.badge}><Icon aria-hidden="true" /></div>
+      <h2 className={styles.heading}><span>{title}</span></h2>
+    </>
+  );
+}
 
 export function Footer() {
+  const { contact } = SANWAY_BRAND;
+  const [emailName, emailDomain] = contact.email.split("@");
+
   return (
-    <footer className="border-t border-sanway-emerald-light/25 bg-sanway-deep text-sanway-pearl">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <RevealUp>
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
-            {/* Brand Column */}
-            <div className="lg:col-span-4">
-              <Link href="/" className="inline-flex items-center gap-3">
-                <img
-                  src="/images/sanway/logo.png"
-                  alt="SANWAY Home Appliances"
-                  className="h-12 w-auto rounded-lg bg-white px-3 py-2 object-contain"
-                />
-              </Link>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-sanway-pearl">
-                {SANWAY_BRAND.shortAbout}
-              </p>
-              <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sanway-pearl">
-                <span className="h-2 w-2 rounded-full bg-sanway-tangerine" />
-                {SANWAY_BRAND.legalName}
-              </p>
+    <footer className={styles.footer}>
+      <svg className={styles.topWave} viewBox="0 0 2172 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sanway-footer-top">
+            <stop stopColor="#00523e" />
+            <stop offset=".45" stopColor="#199672" />
+            <stop offset="1" stopColor="#005440" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#sanway-footer-top)" d="M0 56C238-33 430 86 813 63c204-12 355-68 579-63-230 11-404 91-651 90C442 89 204 48 0 119Z" />
+        <path fill="#033b2e" d="M0 116C178-21 504 102 828 72c271-25 461-82 750-68 235 11 430 34 594 55v61H0Z" />
+      </svg>
 
-              {/* Socials */}
-              <div className="mt-6 flex items-center gap-3">
-                <a
-                  href={SANWAY_BRAND.contact.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="SANWAY on Facebook"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-sanway-emerald-light/25 bg-sanway-dark px-4 py-2 text-xs font-semibold text-sanway-pearl shadow-2xs transition-all hover:border-sanway-tangerine hover:bg-sanway-emerald hover:text-white"
-                >
-                  <span>Facebook</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-                <a
-                  href={SANWAY_BRAND.contact.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="SANWAY on Instagram"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-sanway-emerald-light/25 bg-sanway-dark px-4 py-2 text-xs font-semibold text-sanway-pearl shadow-2xs transition-all hover:border-sanway-tangerine hover:bg-sanway-emerald hover:text-white"
-                >
-                  <span>Instagram</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            </div>
-
-            {/* Shop Categories */}
-            <div className="lg:col-span-2">
-              <h3 className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-[0.14em] text-sanway-pearl">
-                <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
-                Shop Categories
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-sanway-pearl">
-                <li>
-                  <Link href="/shop" className="hover:text-sanway-pearl transition-colors">
-                    Shop All Appliances
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/category/mixer-grinder"
-                    className="hover:text-sanway-pearl transition-colors"
-                  >
-                    Mixer Grinders
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/category/juice-mixer"
-                    className="hover:text-sanway-pearl transition-colors"
-                  >
-                    Juice Mixers
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/category/hand-blender"
-                    className="hover:text-sanway-pearl transition-colors"
-                  >
-                    Hand Blenders
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/category/electric-kettle"
-                    className="hover:text-sanway-pearl transition-colors"
-                  >
-                    Electric Kettles
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/category/immersion-rod"
-                    className="hover:text-sanway-pearl transition-colors"
-                  >
-                    Immersion Rods
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Quick Links & OEM */}
-            <div className="lg:col-span-2">
-              <h3 className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-[0.14em] text-sanway-pearl">
-                <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
-                Company & OEM
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-sanway-pearl">
-                <li>
-                  <Link href="/about" className="hover:text-sanway-pearl transition-colors">
-                    About SANWAY
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/manufacturing"
-                    className="hover:text-sanway-pearl transition-colors"
-                  >
-                    Manufacturing
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/distributor-enquiry"
-                    className="inline-flex items-center gap-1 font-semibold text-sanway-tangerine-soft hover:text-sanway-pearl transition-colors"
-                  >
-                    <span>Distributor & OEM</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                </li>
-                <li>
-                  <a
-                    href={SANWAY_BRAND.contact.catalogueUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-sanway-pearl transition-colors"
-                  >
-                    <span>E-Catalogue PDF</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                </li>
-                <li>
-                  <Link href="/faq" className="hover:text-sanway-pearl transition-colors">
-                    FAQ
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="hover:text-sanway-pearl transition-colors">
-                    Contact Us
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Customer Support & Policies */}
-            <div className="lg:col-span-2">
-              <h3 className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-[0.14em] text-sanway-pearl">
-                <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
-                Customer Care
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-sanway-pearl">
-                <li>
-                  <Link href="/account" className="hover:text-sanway-pearl transition-colors">
-                    My Account
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/track-order"
-                    className="hover:text-sanway-pearl transition-colors"
-                  >
-                    Track Order
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/shipping-delivery"
-                    className="hover:text-sanway-pearl transition-colors"
-                  >
-                    Shipping Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/returns-refunds"
-                    className="hover:text-sanway-pearl transition-colors"
-                  >
-                    Return & Refund Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/privacy-policy"
-                    className="hover:text-sanway-pearl transition-colors"
-                  >
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/terms-and-conditions"
-                    className="hover:text-sanway-pearl transition-colors"
-                  >
-                    Terms & Conditions
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Contact Information */}
-            <div className="lg:col-span-2">
-              <h3 className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-[0.14em] text-sanway-pearl">
-                <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
-                Manufacturing Unit
-              </h3>
-              <ul className="mt-4 space-y-3.5 text-sm text-sanway-pearl">
-                <li className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sanway-tangerine-soft" />
-                  <span>{SANWAY_BRAND.contact.address}</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 shrink-0 text-sanway-tangerine-soft" />
-                  <a
-                    href={SANWAY_BRAND.contact.phoneHref}
-                    className="font-semibold text-sanway-pearl hover:text-sanway-pearl"
-                  >
-                    {SANWAY_BRAND.contact.phoneDisplay}
-                  </a>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sanway-tangerine-soft" />
-                  <a
-                    href={`mailto:${SANWAY_BRAND.contact.email}`}
-                    className="break-all hover:text-sanway-pearl"
-                  >
-                    {SANWAY_BRAND.contact.email}
-                  </a>
-                </li>
-              </ul>
+      <div className={styles.body}>
+        <div className={styles.columns}>
+          <div className={styles.brand}>
+            <Link href="/" className={styles.logo}>
+              <Image src="/images/sanway/logo.png" alt="SANWAY Home Appliances" width={785} height={175} sizes="(min-width: 1500px) 270px, 200px" />
+            </Link>
+            <p className={styles.about}><span>{SANWAY_BRAND.shortAbout}</span></p>
+            <div className={styles.socials}>
+              <a href={contact.facebook} target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 24V13h3.7l.6-4.3H14V6c0-1.2.4-2.1 2.2-2.1h2.3V.2A29 29 0 0 0 15.1 0c-3.4 0-5.7 2-5.7 5.8v2.9H5.6V13h3.8v11z" />
+                </svg>
+                <span>Facebook</span>
+                <ExternalLink aria-hidden="true" />
+              </a>
+              <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4.2" />
+                  <circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none" />
+                </svg>
+                <span>Instagram</span>
+                <ExternalLink aria-hidden="true" />
+              </a>
             </div>
           </div>
-        </RevealUp>
+
+          {links.map(({ title, icon, items }) => (
+            <div className={styles.column} key={title}>
+              <ColumnHeading title={title} icon={icon} />
+              <ul className={styles.linkList}>
+                {items.map(({ label, href, icon: Icon = ChevronRight, external }) => (
+                  <li key={href}>
+                    <Link href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+                      <span>{label}</span>
+                      <Icon aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <div className={styles.column}>
+            <ColumnHeading title="Manufacturing Unit" icon={MapPin} />
+            <ul className={styles.contact}>
+              <li><MapPin aria-hidden="true" /><span>{contact.address}</span></li>
+              <li><Phone aria-hidden="true" /><a href={contact.phoneHref}>{contact.phoneDisplay}</a></li>
+              <li>
+                <Mail aria-hidden="true" />
+                <a href={`mailto:${contact.email}`}>{emailName}@<wbr />{emailDomain}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom Legal Bar */}
-      <div className="bg-sanway-dark text-sanway-pearl">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4.5 text-xs sm:flex-row sm:px-6 lg:px-8">
-          <p>
-            © {new Date().getFullYear()} SANWAY ({SANWAY_BRAND.legalName}). All rights reserved.
+      <div className={styles.legal}>
+        <svg className={styles.bottomWave} viewBox="0 0 2172 94" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sanway-footer-bottom" x2="0" y2="1">
+              <stop stopColor="#087656" />
+              <stop offset="1" stopColor="#043628" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#sanway-footer-bottom)" d="M0 35C310 146 609 25 954 55c322 28 482 36 702 12C1856 46 2016 0 2172 0v94H0Z" />
+        </svg>
+        <div className={styles.legalInner}>
+          <p><span>© {new Date().getFullYear()} Sanway. All rights reserved.</span></p>
+          <nav aria-label="Footer policies" className={styles.policies}>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+            <Link href="/shipping-delivery">Shipping &amp; Delivery</Link>
+          </nav>
+          <p className={styles.credit}>
+            <span>Designed and Developed by</span>{" "}
+            <a href="https://eklakshyasolutions.vercel.app/" target="_blank" rel="noopener noreferrer">Eklakshya Solutions</a>
           </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link href="/privacy-policy" className="hover:text-sanway-tangerine-border transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms-and-conditions" className="hover:text-sanway-tangerine-border transition-colors">
-              Terms & Conditions
-            </Link>
-            <Link href="/shipping-delivery" className="hover:text-sanway-tangerine-border transition-colors">
-              Shipping & Delivery
-            </Link>
-          </div>
         </div>
       </div>
     </footer>

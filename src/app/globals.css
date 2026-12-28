@@ -45,6 +45,10 @@
     background-color: var(--sanway-pearl);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
   body {
     background-color: var(--sanway-pearl);
     color: var(--sanway-ink);
