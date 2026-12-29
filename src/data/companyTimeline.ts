@@ -57,8 +57,8 @@ const publishedMilestones: CompanyMilestone[] = [
   { id: "present", period: "Today", title: "SANWAY Today & Beyond", type: "present", image: aboutPhotos.moulding, description: "SANWAY serves appliance brands and distributors through its manufacturing operations in Sonipat." },
 ];
 
-const previewEnabled = process.env.SANWAY_ABOUT_DEMO === "1" ||
-  (process.env.SANWAY_ABOUT_DEMO !== "0" && process.env.NODE_ENV === "development");
+// Use the same illustrative content in every build until approved history is ready.
+const previewEnabled = true;
 
 export const companyTimeline = {
   preview: previewEnabled,
