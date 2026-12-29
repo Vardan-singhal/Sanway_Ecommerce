@@ -1,16 +1,16 @@
-import React from "react";
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Factory, ShieldCheck } from "lucide-react";
-import { SANWAY_BRAND } from "@/data/brand";
 import {
-  RevealUp,
-  RevealLeft,
-  RevealScale,
-  ParallaxBox,
-  StaggerContainer,
-  StaggerItem,
-} from "@/components/MotionPrimitives";
+  ArrowRight, BadgeCheck, Box, ChevronDown, CircleGauge, Factory, Handshake, Layers,
+  Lightbulb, Settings, ShieldCheck, Trophy, UsersRound,
+} from "lucide-react";
+import { SANWAY_BRAND } from "@/data/brand";
+import { aboutPhotos, companyTimeline, type AboutPhoto } from "@/data/companyTimeline";
+import { ScrollReveal } from "@/components/home/ScrollReveal";
+import { AboutCount, ManufacturingWorkflow } from "./AboutExperience";
+import { CompanyTimeline } from "./CompanyTimeline";
+import styles from "./AboutPage.module.css";
 
 export const metadata: Metadata = {
   title: "About SANWAY",
@@ -19,205 +19,150 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-export default function AboutPage() {
+const stats = [
+  { value: 40, title: "Years of Experience", icon: Trophy },
+  { value: 16, title: "Product Categories", icon: Layers },
+  { value: 50, title: "Happy Customers", icon: UsersRound },
+];
+
+const advantages = [
+  { title: "Customization Capabilities", description: "Tailored colours, finishes, packaging and OEM branding.", icon: Settings },
+  { title: "Cutting-Edge Technology", description: "Continuous R&D and motor design refinement.", icon: CircleGauge },
+  { title: "Uncompromising Quality", description: "Multi-stage inspection and final load testing.", icon: ShieldCheck },
+  { title: "Seamless Collaboration", description: "Direct support from concept through production.", icon: Handshake },
+  { title: "Scalability & Flexibility", description: "Support for pilot runs and larger production volumes.", icon: Layers },
+  { title: "Vertical Integration", description: "In-house motor manufacturing, moulding and tooling.", icon: Box },
+];
+
+const valueIcons = [UsersRound, Lightbulb, ShieldCheck, BadgeCheck];
+
+function AboutLink({ href, children, warm = false }: { href: string; children: string; warm?: boolean }) {
+  return <Link href={href} className={styles.button} data-warm={warm || undefined}>{children}<ArrowRight aria-hidden="true" /></Link>;
+}
+
+function Wave({ variant }: { variant: "journeyEntry" | "journeyExit" | "contact" }) {
   return (
-    <div className="bg-sanway-pearl">
-      {/* Header */}
-      <section className="relative overflow-hidden border-b border-sanway-border bg-gradient-to-br from-sanway-deep via-sanway-dark to-sanway-emerald py-16 sm:py-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sanway-emerald-light/20 blur-3xl"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <RevealUp>
-            <div className="inline-flex items-center gap-2 rounded-full border border-sanway-emerald-light/30 bg-sanway-dark px-3.5 py-1.5 text-xs font-bold text-sanway-tangerine-soft shadow-2xs">
-              <Factory className="h-3.5 w-3.5 text-sanway-tangerine-soft" />
-              <span>{SANWAY_BRAND.legalName}</span>
-            </div>
-            <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-tight text-sanway-pearl sm:text-5xl lg:text-6xl">
-              Engineering Quality.{" "}
-              <span className="text-sanway-pearl">Delivering Reliability.</span>
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-sanway-pearl sm:text-lg">
-              {SANWAY_BRAND.shortAbout}
-            </p>
-          </RevealUp>
+    <svg className={styles.wave} data-wave={variant} viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path className={styles.waveBack} d="M0 68C273-16 464 4 703 39S1116 85 1440 9V90H0Z" />
+      <path className={styles.waveEdge} d="M0 77C255-7 472 13 708 51s444 44 732-30" fill="none" />
+      <path className={styles.waveFront} d="M0 80C255-4 472 16 708 54s444 44 732-30V90H0Z" />
+    </svg>
+  );
+}
+
+function Photo({ photo, className, sizes }: { photo: AboutPhoto; className: string; sizes: string }) {
+  return <div className={className}><Image src={photo.src} alt={photo.alt} fill sizes={sizes} /></div>;
+}
+
+export default function AboutPage() {
+  const { preview, milestones } = companyTimeline;
+  const assembly = preview ? aboutPhotos.assembly : aboutPhotos.toolroom;
+  return (
+    <div className={styles.page}>
+      <section className={styles.hero} aria-labelledby="about-title">
+        <div className={styles.heroBanner} aria-hidden="true">
+          <Image src="/Banners/About%20us.png" alt="" fill preload sizes="100vw" />
         </div>
-      </section>
-
-      {/* Mission Statement */}
-      <section className="mx-auto max-w-7xl px-4 py-18 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <RevealLeft className="lg:col-span-6">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-sanway-tangerine">
-              <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
-              Mission Statement
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-sanway-dark sm:text-4xl lg:text-5xl">
-              India’s Trusted Home Appliance & OEM Manufacturing Partner
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-sanway-muted">
-              {SANWAY_BRAND.mission}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                href="/manufacturing"
-                className="inline-flex items-center gap-2 rounded-xl bg-sanway-emerald px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-sanway-dark"
-              >
-                <Factory className="h-4 w-4 text-sanway-tangerine-border" />
-                <span>Explore Manufacturing</span>
-              </Link>
-              <Link
-                href="/shop"
-                className="inline-flex items-center gap-2 rounded-xl bg-sanway-tangerine px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-sanway-tangerine-hover"
-              >
-                <span>Browse Products</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+        <div className={`${styles.wrap} ${styles.heroGrid}`}>
+          <div className={styles.heroCopy}>
+            <p className={styles.badge}><Factory aria-hidden="true" />About SANWAY</p>
+            <h1 id="about-title">Engineering Excellence.<span>Building Trust.</span></h1>
+            <p className={styles.heroDescription}>{SANWAY_BRAND.shortAbout}</p>
+            <div className={styles.actions}>
+              <AboutLink href="#company-journey">Discover Our Journey</AboutLink>
+              <AboutLink href="/manufacturing" warm>Explore Manufacturing</AboutLink>
             </div>
-          </RevealLeft>
-
-          <div className="grid grid-cols-2 gap-5 lg:col-span-6">
-            <ParallaxBox offset={20}>
-              <div className="overflow-hidden rounded-3xl border border-sanway-border bg-sanway-pearl aspect-[4/5] shadow-md group">
-                <img
-                  src="/images/sanway/manufacturing/moulding.webp"
-                  alt="SANWAY Injection Moulding"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-            </ParallaxBox>
-            <ParallaxBox offset={-20} className="mt-8">
-              <div className="overflow-hidden rounded-3xl border border-sanway-border bg-sanway-pearl aspect-[4/5] shadow-md group">
-                <img
-                  src="/images/sanway/manufacturing/toolroom.webp"
-                  alt="SANWAY Tool Room"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-            </ParallaxBox>
           </div>
         </div>
       </section>
 
-      {/* Core Values */}
-      <section className="border-t border-sanway-border bg-sanway-pearl py-18 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <RevealUp>
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-sanway-tangerine">
-                <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
-                Guiding Principles
-              </span>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-sanway-dark sm:text-4xl lg:text-5xl">
-                SANWAY Core Values
-              </h2>
-            </div>
-          </RevealUp>
-
-          <StaggerContainer className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {SANWAY_BRAND.coreValues.map((val, i) => (
-              <StaggerItem key={val.title}>
-                <div className="rounded-3xl border border-sanway-border bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-sanway-tangerine/60 hover:shadow-md h-full flex flex-col justify-between">
-                  <div>
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sanway-tangerine-soft border border-sanway-tangerine-border text-xs font-bold text-sanway-tangerine-hover">
-                      0{i + 1}
-                    </span>
-                    <h3 className="mt-4 font-display text-2xl font-semibold text-sanway-dark">
-                      {val.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-sanway-muted">
-                      {val.description}
-                    </p>
-                  </div>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+      <section className={`${styles.wrap} ${styles.intro}`} aria-labelledby="about-company">
+        <ScrollReveal from="left">
+          <p className={styles.eyebrow}>Who We Are</p>
+          <h2 id="about-company">A Trusted Home Appliance &amp; OEM Manufacturing Partner</h2>
+          <p>SANWAY is an Indian manufacturer of home and kitchen appliances. Its in-house manufacturing operation supports product development, tooling and quality control for its own products and OEM partners.</p>
+          <dl className={styles.stats}>{stats.map(({ value, title, icon: Icon }) => (
+            <div key={title}><dt>{title}</dt><dd><AboutCount value={value} /></dd><Icon aria-hidden="true" /></div>
+          ))}</dl>
+          <AboutLink href="/manufacturing">Our Manufacturing Capabilities</AboutLink>
+        </ScrollReveal>
+        <div className={styles.photoGrid}>
+          {[aboutPhotos.moulding, aboutPhotos.motor, assembly].map((photo, index) => (
+            <ScrollReveal key={photo.src} from="scale" delay={index * 0.12}>
+              <Photo photo={photo} className={styles.introPhoto} sizes={index === 0 ? "(max-width: 700px) 92vw, 46vw" : "(max-width: 700px) 46vw, 24vw"} />
+            </ScrollReveal>
+          ))}
         </div>
       </section>
 
-      {/* Why Partners & Households Choose SANWAY */}
-      <section className="border-t border-sanway-border bg-white py-18 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <RevealUp>
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-sanway-tangerine">
-                <span className="h-1.5 w-1.5 rounded-full bg-sanway-tangerine" />
-                Competitive Advantage
-              </span>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-sanway-dark sm:text-4xl lg:text-5xl">
-                Why Leading Brands & Homes Choose SANWAY
-              </h2>
-            </div>
-          </RevealUp>
+      <section id="company-journey" className={styles.journey} aria-labelledby="journey-title">
+        <Wave variant="journeyEntry" />
+        <div className={styles.wrap}>
+          <ScrollReveal className={styles.journeyHeader}>
+            <p className={styles.eyebrow}>Our Journey</p>
+            <h2 id="journey-title">The <span>SANWAY</span> Journey</h2>
+            <p>A legacy of vision, leadership and continuous growth.</p>
+            {preview && <p className={styles.preview}>About page preview · Timeline dates, names and select imagery are illustrative</p>}
+          </ScrollReveal>
+          <CompanyTimeline milestones={milestones} preview={preview} />
+          <ChevronDown className={styles.journeyEnd} aria-hidden="true" />
+        </div>
+        <Wave variant="journeyExit" />
+      </section>
 
-          <StaggerContainer className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                title: "Customization Capabilities",
-                desc: "Tailored colours, surface finishes, packaging, and OEM branding elements aligned with each partner’s market positioning.",
-              },
-              {
-                title: "Cutting-Edge Technology",
-                desc: "Continuous R&D and motor refinement so every mixer grinder delivers sustained torque and reliable everyday endurance.",
-              },
-              {
-                title: "Uncompromising Quality",
-                desc: "Multi-stage quality inspections across incoming raw materials, motor windings, assembly, and final load testing.",
-              },
-              {
-                title: "Seamless Collaboration",
-                desc: "Direct communication from initial concept and tooling design through production launch and after-sales continuity.",
-              },
-              {
-                title: "Scalability and Flexibility",
-                desc: "Agile production lines capable of fulfilling specialized pilot runs as well as high-volume national distribution.",
-              },
-              {
-                title: "Vertical Integration",
-                desc: "In-house motor manufacturing, plastic injection moulding, and tool room operations reduce lead times and protect IP.",
-              },
-            ].map((item) => (
-              <StaggerItem key={item.title}>
-                <div className="rounded-2xl border border-sanway-border bg-sanway-pearl/50 p-7 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:border-sanway-emerald hover:shadow-md h-full">
-                  <div className="flex items-center gap-2.5 text-sanway-dark">
-                    <CheckCircle2 className="h-5 w-5 text-sanway-tangerine shrink-0" />
-                    <h3 className="font-sans text-base font-bold">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-sanway-muted">
-                    {item.desc}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+      <ManufacturingWorkflow photo={assembly} />
 
-          <RevealScale className="mt-14">
-            <div className="relative overflow-hidden flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-sanway-emerald bg-gradient-to-r from-sanway-dark via-sanway-emerald to-sanway-dark p-8 sm:p-10 text-white shadow-2xl">
-              <div className="max-w-xl">
-                <div className="inline-flex items-center gap-2 rounded-full bg-sanway-tangerine/20 border border-sanway-tangerine/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sanway-tangerine-border">
-                  <ShieldCheck className="h-4 w-4 text-sanway-tangerine" />
-                  <span>Ready to Partner?</span>
-                </div>
-                <h3 className="mt-3 font-display text-2xl font-semibold sm:text-3xl">
-                  Connect with our Sonipat Manufacturing & OEM Desk
-                </h3>
-                <p className="mt-2 text-xs text-sanway-pearl">
-                  Speak directly with engineering and commercial heads for private-label mixer grinders and appliances.
-                </p>
-              </div>
-              <Link
-                href="/distributor-enquiry"
-                className="inline-flex items-center gap-2 rounded-xl bg-sanway-tangerine px-7 py-4 text-sm font-bold text-white shadow-lg hover:bg-sanway-tangerine-hover transition-all hover:-translate-y-0.5"
-              >
-                <span>Submit OEM / Distributor Enquiry</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </RevealScale>
+      <section className={`${styles.wrap} ${styles.values}`} aria-labelledby="about-values">
+        <ScrollReveal>
+          <p className={styles.eyebrow}>Our Core Values</p>
+          <h2 id="about-values">The Values That Drive Us</h2>
+        </ScrollReveal>
+        <ul className={styles.valueGrid}>{SANWAY_BRAND.coreValues.map((value, index) => {
+          const Icon = valueIcons[index];
+          return <li key={value.title}><ScrollReveal className={styles.valueCard} delay={index * 0.1}><Icon aria-hidden="true" /><h3>{value.title}</h3><p>{value.description}</p></ScrollReveal></li>;
+        })}</ul>
+      </section>
+
+      <section className={`${styles.wrap} ${styles.advantages}`} aria-labelledby="about-advantages">
+        <ScrollReveal from="left">
+          <p className={styles.eyebrow}>Our Advantage</p>
+          <h2 id="about-advantages">Why Leading Brands Choose SANWAY</h2>
+          <p>A manufacturing partner that delivers quality, flexibility and long-term value.</p>
+          <AboutLink href="/distributor-enquiry" warm>Partner With Us</AboutLink>
+        </ScrollReveal>
+        <ul className={styles.advantageGrid}>{advantages.map(({ title, description, icon: Icon }, index) => (
+          <li key={title}><ScrollReveal className={styles.advantageCard} delay={index * 0.06}><Icon aria-hidden="true" /><div><h3>{title}</h3><p>{description}</p></div></ScrollReveal></li>
+        ))}</ul>
+      </section>
+
+      <section className={styles.certifications} aria-labelledby="about-certifications">
+        <div className={styles.wrap}>
+          <ScrollReveal className={styles.center}>
+            <p className={styles.eyebrow}>Quality &amp; Compliance</p>
+            <h2 id="about-certifications">Product Certifications &amp; <span>Quality Systems</span></h2>
+            <p>Certifications and compliance marks apply within the scope of the relevant product documentation.</p>
+          </ScrollReveal>
+          <ul className={styles.certGrid}>{SANWAY_BRAND.certifications.map((cert, index) => (
+            <li key={cert.code} data-certificate={cert.code}><ScrollReveal className={styles.certCard} from="scale" delay={index * 0.1}>
+              <Image src={cert.image} alt={`${cert.code} mark`} width={118} height={66} />
+              <h3>{cert.title}</h3><p>{cert.scope}</p>
+            </ScrollReveal></li>
+          ))}</ul>
+        </div>
+      </section>
+
+      <section className={styles.contact} aria-labelledby="about-contact">
+        <Wave variant="contact" />
+        <div className={`${styles.wrap} ${styles.contactGrid}`}>
+          <ScrollReveal>
+            <p className={styles.badge}><BadgeCheck aria-hidden="true" />Let’s Build Together</p>
+            <h2 id="about-contact">Your Vision.<br />Our Manufacturing Expertise.</h2>
+            <p>Partner with SANWAY for dependable home appliance manufacturing and OEM solutions.</p>
+            <AboutLink href="/distributor-enquiry" warm>Start a Conversation</AboutLink>
+          </ScrollReveal>
+          <ScrollReveal className={styles.contactArt} from="scale">
+            <Photo photo={aboutPhotos.mixer} className={styles.contactProduct} sizes="(max-width: 700px) 90vw, 40vw" />
+          </ScrollReveal>
         </div>
       </section>
     </div>
