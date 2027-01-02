@@ -12,7 +12,7 @@ export function HeroSection() {
       </h1>
       <video
         className={styles.video}
-        src="/Video/herosection.mp4"
+        src="/Video/final%20Sanway%20Video.mp4"
         autoPlay
         muted
         loop

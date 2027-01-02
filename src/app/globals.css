@@ -179,4 +179,36 @@
   background-size: 200% 100%;
   animation: shimmer 1.6s infinite linear;
 }
+
+/* Keep header typography and action icon sizing consistent on every route. */
+body > header {
+  & .announcement-group {
+    font-size: 0.6875rem;
+  }
+
+  & form[role="search"] :is(input, button) {
+    font-size: 0.8125rem;
+  }
+
+  & form[role="search"] button {
+    font-weight: 600;
+  }
+
+  & a[aria-label="Account"] > svg,
+  & a[href="/wishlist"] > svg,
+  & button[aria-label^="Shopping cart"] > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  & a[aria-label="Account"],
+  & a[href="/wishlist"],
+  & button[aria-label^="Shopping cart"],
+  & nav[aria-label="Primary navigation"] > ul > li > :is(a, button),
+  & button[aria-controls="header-all-categories"] {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+}
+
 /* Brand colors are shared by all pages through the sanway utilities above. */

@@ -131,36 +131,6 @@
   height: var(--reviews-wave-depth);
 }
 
-:global(body):has(.page) > :global(header) {
-  & :global(.announcement-group) {
-    font-size: 0.6875rem;
-  }
-
-  & :global(form[role="search"]) :is(input, button) {
-    font-size: 0.8125rem;
-  }
-
-  & :global(form[role="search"]) button {
-    font-weight: 600;
-  }
-
-  & :global(a[aria-label="Account"]) > svg,
-  & :global(a[href="/wishlist"]) > svg,
-  & :global(button[aria-label^="Shopping cart"]) > svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-
-  & :global(a[aria-label="Account"]),
-  & :global(a[href="/wishlist"]),
-  & :global(button[aria-label^="Shopping cart"]),
-  & :global(nav[aria-label="Primary navigation"]) > ul > li > :is(a, button),
-  & :global(button[aria-controls="header-all-categories"]) {
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-}
-
 @media (min-width: 1024px) {
   :global(html):has(.page) {
     --home-header-height: var(--site-header-height, 7.3125rem);

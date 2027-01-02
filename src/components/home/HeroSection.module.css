@@ -13,10 +13,20 @@
   display: block;
   width: 100%;
   height: 100%;
+  z-index: 1;
+  object-fit: cover;
   object-position: center;
 }
 
-.video {
-  z-index: 1;
-  object-fit: fill;
+@media (max-width: 767px) {
+  .section {
+    height: auto;
+  }
+
+  .video {
+    position: relative;
+    inset: auto;
+    height: auto;
+    object-fit: contain;
+  }
 }
